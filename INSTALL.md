@@ -76,6 +76,9 @@ Use this to edit the plugin's skill files (the Markdown `.md` files) and try the
 before anything is published. It needs Windows and one script, `scripts/package.ps1`, which just zips the plugin
 folder. No Python, no catalog build, and no version changes are needed.
 
+Watch a [video walkthrough of this process](https://alex12345.blob.core.windows.net/plugin/cowork-plugin.mp4) if
+you'd rather see it done than read it.
+
 1. **Get the files.** Download the
    [repository as a ZIP](https://github.com/true-while/signal-led-customer-skilling/archive/refs/heads/main.zip)
    and unzip it (or `git clone` it).
