@@ -20,6 +20,7 @@
       <a href="#install">Install</a>
       <a href="#verify">Verify</a>
       <a href="#update">Update</a>
+      <a href="#selftest">Self-test</a>
       <a href="https://github.com/true-while/signal-led-customer-skilling">GitHub</a>
     </nav>
   </div>
@@ -142,6 +143,51 @@
     <p class="note">
       Maintainers: every push to <code>main</code> builds and publishes a new version
       automatically. See <a href="https://github.com/true-while/signal-led-customer-skilling/blob/main/INSTALL.md">INSTALL.md</a>.
+    </p>
+
+  </section>
+
+  <section id="selftest" class="container">
+    <h2>Self-test your changes</h2>
+    <p>
+      Edit the plugin's skill files (the Markdown <code>.md</code> files) and try them in Cowork on your own
+      computer before anything is published. No developer skills are needed: one script zips the plugin folder.
+      No Python, catalog build or version change is required.
+    </p>
+    <ol class="steps">
+      <li>
+        Download the
+        <a href="https://github.com/true-while/signal-led-customer-skilling/archive/refs/heads/main.zip">repository as a ZIP</a>
+        and unzip it. The script
+        (<a href="https://github.com/true-while/signal-led-customer-skilling/blob/main/scripts/package.ps1"><code>scripts/package.ps1</code></a>)
+        is inside and relies on the repository folder layout, so keep it where it is.
+      </li>
+      <li>
+        Edit the Markdown files under <code>skills/signal-led-customer-skilling/</code>
+        (<code>SKILL.md</code> and <code>references/</code>). Keep the <code>---</code> header block at the top of
+        <code>SKILL.md</code> intact.
+      </li>
+      <li>
+        Open the <code>scripts</code> folder in File Explorer, click the address bar, type <code>powershell</code>,
+        press Enter, and run:
+        <div class="code-block">
+          <pre><code>powershell -ExecutionPolicy Bypass -File .\package.ps1</code></pre>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        This creates <code>dist\signal-led-customer-skilling.zip</code>.
+      </li>
+      <li>In Cowork, open <strong>Customize &gt; Plugins</strong>, select Signal-led Customer Skilling, and remove it.</li>
+      <li>
+        Install your ZIP with <strong>Add plugin</strong> (see <a href="#install">Install</a>), choosing
+        <code>dist\signal-led-customer-skilling.zip</code>.
+      </li>
+      <li>Start a new conversation and run the prompt from <a href="#verify">Verify</a>.</li>
+    </ol>
+    <p class="note">
+      Repeat after each change. To go back to the published version, remove your test plugin and install the
+      <a href="https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip">latest release</a>.
+      The test ZIP leaves out the Microsoft Learn catalog snapshot; the skill uses the live catalog service first
+      and the snapshot only as an offline fallback.
     </p>
   </section>
 </main>

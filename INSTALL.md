@@ -70,6 +70,38 @@ Cowork will update the existing plugin in place rather than installing a second 
 
 ---
 
+## Self-test your changes (no developer skills needed)
+
+Use this to edit the plugin's skill files (the Markdown `.md` files) and try them in Cowork on your own computer
+before anything is published. It needs Windows and one script, `scripts/package.ps1`, which just zips the plugin
+folder. No Python, no catalog build, and no version changes are needed.
+
+1. **Get the files.** Download the
+   [repository as a ZIP](https://github.com/true-while/signal-led-customer-skilling/archive/refs/heads/main.zip)
+   and unzip it (or `git clone` it).
+2. **Edit the content.** Change the Markdown files under `skills/signal-led-customer-skilling/`
+   (`SKILL.md` and the files in `references/`). Keep the `---` header block at the top of `SKILL.md` intact.
+3. **Zip it.** In File Explorer open the `scripts` folder, click the address bar, type `powershell` and press Enter, then run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\package.ps1
+   ```
+
+   This creates `dist\signal-led-customer-skilling.zip` in the unzipped folder. The script changes nothing else.
+4. **Remove the installed plugin.** In Cowork open **Customize > Plugins**, select Signal-led Customer Skilling,
+   and remove it.
+5. **Install your ZIP.** Follow [Install in Cowork](#2-install-in-cowork) above, choosing
+   `dist\signal-led-customer-skilling.zip` instead of the downloaded release.
+6. **Test.** Start a new Cowork conversation and run the prompt from [Try it out](#3-try-it-out).
+
+Repeat steps 2-6 after each change. To go back to the published version, remove your test plugin and install the
+[latest release](#1-download).
+
+A self-test ZIP does not include the bundled Microsoft Learn catalog snapshot. That is fine for testing: the skill
+looks up the catalog through the live catalog service first and only uses the bundled snapshot as an offline fallback.
+
+---
+
 ## For maintainers
 
 To ship a change to this plugin:
@@ -89,7 +121,8 @@ You don't need to edit the version by hand. To start a new major/minor line, set
 `manifest.json` to e.g. `1.2.0` (with no existing `v1.2.0` tag) and push; later pushes continue from
 there. Run `git pull` after a push to get the bot's version-bump commit.
 
-To package locally, run `python scripts/build_learn_catalog.py` first, then `./scripts/package.ps1`.
+To package locally without the catalog, see [Self-test your changes](#self-test-your-changes-no-developer-skills-needed).
+
 The bundled catalog file is a snapshot of the public Learn catalog API: it is refreshed only when a
 release is built, and the build fails rather than shipping an empty or oversized file (Cowork limits
 each companion file to 5 MB). At runtime the skill instead resolves catalog eligibility by reading
