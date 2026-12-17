@@ -7,14 +7,19 @@ description: |
   Called by signal-led-customer-skilling once proposed delivery sessions and slide inputs are
   available. Also use when asked to "create the skilling plan slides", "build the training plan
   deck", "generate the customer skilling PowerPoint" or "make the SWR submission slide".
-  Do NOT use for catalog lookups, trainer capacity reports, HTML reports or Word documents.
-  Output is a draft .pptx only; nothing is sent, booked or submitted.
+  Produces a two-page HTML file from template/template.html only when HTML output is explicitly requested.
+  Do NOT use for catalog lookups, trainer capacity reports, MTT delivery reports or Word documents.
+  Output is a draft file only; nothing is sent, booked or submitted.
 metadata: {
   version: "1.1.35"
 }
 ---
 
 # Slide Generator
+
+## Output format
+
+The default and only automatic output is the PowerPoint deck built from `template/template.pptx`. Use the HTML template (`template/template.html`) only when the user or the calling skill explicitly asks for HTML output (for example "create it as HTML" or "HTML version"). Never choose HTML on your own, never produce both unless both are requested, and if the request is silent about the format, produce the PowerPoint deck. The HTML steps are in the final section, "Optional HTML output". Everything else in this file applies to both formats: the "page 1 / page 2" wording in the limits tables means slide 1 / slide 2 in the deck.
 
 ## Input source
 
@@ -28,7 +33,7 @@ Use `template.pptx` as the base presentation from folder `template`. Replace all
 
 ### File handling
 
-1. **Never edit the template in place.** Treat `template/template.pptx` as read-only. Create a working copy named `<Customer>_Skilling_Plan_DRAFT.pptx` (customer name from the input, letters, digits and underscores only) in the user's working or output folder, not inside the plugin folder. If the file already exists, add a numeric suffix instead of overwriting it.
+1. **Never edit the template in place.** Treat `template/template.pptx` as read-only. Create a working copy named `<Customer>-<MM-DD-YY>.pptx` in the user's working or output folder, not inside the plugin folder. `<Customer>` is the customer name from the input with spaces replaced by underscores and only letters, digits and underscores kept (for example `Contoso_Learning_Academy`). `<MM-DD-YY>` is the generation date from the actual run timestamp in the user's time zone, with two digits each for month, day and two-digit year (for example `Contoso_Learning_Academy-12-16-26.pptx`). Never use the date of a source document, a session date or an example. If the file already exists, add a numeric suffix such as `-2` before the extension instead of overwriting it.
 2. **Check the copy before editing.** Confirm that the copy exists and opens, and that it has the same two slides as the template. If the copy fails, report the error text and the path you tried, retry once in a different writable location, and stop if that also fails. Never continue on a file whose state is unknown, and never report a deck as generated when a copy or edit step returned an error.
 3. **Edit only the copy, in as few passes as possible.** Collect every replacement first, apply them together, and check the result of each edit step. If an edit step reports an error, reopen the file, find which replacements applied, and redo only the missing ones. Do not repeat an edit that already succeeded.
 4. **Verify after editing.** Reopen the saved file and read the text of both slides. Confirm that no `{` or `}` placeholder remains, that no text from the template's original customer remains, and that the session count, dates, seats and PDc total match the input. Report the file name and location, plus any field left as **TBD** or **Pending confirmation**.
@@ -45,7 +50,7 @@ The template's two schedule tables are designed for a header row plus 10 session
 
 ### Content length limits (prevent overlap)
 
-Every placeholder sits in a fixed-size box with no auto-fit, so text that is too long spills into the neighbouring box. Keep each value within the limit below. Count characters including spaces and apply the limit to the final text. The limits were derived from each box's size and font in the current template (about 0.5 of the font size per character, with a 0.1 inch inset on each side).
+Every placeholder sits in a fixed-size box with no auto-fit, so text that is too long spills into the neighbouring box. Keep each value within the limit below. Count characters including spaces and apply the limit to the final text. The limits were derived from each box's size and font in the template (about 0.5 of the font size per character, with a 0.1 inch inset on each side).
 
 **Slide 1 (customer-facing)**
 
@@ -174,3 +179,17 @@ Create one row per proposed delivery session or offering, sorted chronologically
 - Preserve the template's layout, fonts, colors and visual hierarchy. Keep text concise and within the content length limits, and prevent overflow (see Table capacity and fit).
 - Keep slide 1 customer-facing and slide 2 strictly **INTERNAL ONLY**.
 - Verify that no unresolved placeholders (including `{step1-name}` to `{step3-desc}`) or previous customer data remain before returning the presentation. Search every slide's text for `{`, `}`, "GCC", "Researcher", "Excel", "40 attendees" and other leftovers from the template's original customer, and keep them only when the plan truly says so.
+
+## Optional HTML output
+
+Use this section only when HTML output was explicitly requested (see "Output format"). The data rules, placeholders, fixed-text rewrites and length limits above apply unchanged; slide 1 is page 1 and slide 2 is page 2. `template/template.html` holds the two fixed-size pages (13.333 x 7.5 in, one `<section class="slide">` each) plus a screen-only notes section, and uses `template/background.jpeg`.
+
+1. **Never edit the template in place.** Treat `template/template.html` and `template/background.jpeg` as read-only. Name the working copy `<Customer>-<MM-DD-YY>.html` using the same naming rule as the deck (File handling step 1, with the `.html` extension), in the user's working or output folder.
+2. **Make the copy self-contained.** Replace the `url("background.jpeg")` reference in the copy with a base64 `data:image/jpeg;base64,...` URI of `template/background.jpeg`, so the single file displays correctly wherever it is moved or shared.
+3. **Check the copy before editing.** Confirm that it has exactly two `<section class="slide">` elements and one `<aside class="notes">`. Apply the same copy-failure and error rules as the deck.
+4. **Escape text.** Insert every value as HTML text: escape `&`, `<` and `>`, and never insert markup, scripts or links from input data. Keep the `<style>` block, class names and structure unchanged.
+5. **Tables.** Fill the existing `<tr>` rows (10 per table). For 11 to 12 sessions copy a row and reduce the table `font-size` and `td` height by one step. For more than 12 sessions combine sessions that share a date and topic, or add a continuation `<section class="slide">` with the same layout and header, and say so in the notes section.
+6. **Notes section.** Use the screen-only notes (hidden when printed or exported to PDF) in place of speaker notes. Fill `{notes-sources}` (sources and validation dates), `{notes-assumptions}` (assumptions, open items and anything marked **TBD**, **Pending confirmation** or **Not verified**) and `{notes-calculation}` (PDc arithmetic by month and any detail moved off the pages), one `<li>` per fact.
+7. **Verify after editing.** Reopen the saved file and confirm that no `{` or `}` placeholder remains (including `{notes-*}`), that no text from the template's original customer remains, and that session count, dates, seats and PDc match the input. Where a browser is available, render the file and check that nothing overlaps or overflows.
+8. **Sharing.** Page 2 and the notes section are internal only. Tell the user to share only page 1 (for example by exporting page 1 to PDF), never the whole HTML file.
+9. **Do not leave extra files.** Remove temporary files you created and return only the final HTML file.

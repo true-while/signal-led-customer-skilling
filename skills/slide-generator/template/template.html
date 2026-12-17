@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer skilling plan (HTML template)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Two 13.333 x 7.5 in pages. Positions mirror template.pptx (inches). */
+  :root {
+    --navy: #0B1F44;
+    --ink: #1B1F3B;
+    --muted: #4A5368;
+    --blue: #0078D4;
+    --soft-blue: #E6F0FA;
+    --stripe: #E7E9EC;
+    --sky: #9CC9F5;
+    --pale: #C9D6EA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #dfe2e8; }
+  body { font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); padding: 24px 0; }
+
+  .slide {
+    position: relative;
+    width: 13.333in; height: 7.5in;
+    margin: 0 auto 24px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+    page-break-after: always;
+    break-after: page;
+  }
+  .abs { position: absolute; }
+  /* Text boxes have fixed size and no auto-fit, as in the pptx: keep content within the documented length limits. */
+  .box { position: absolute; overflow: visible; line-height: 1.2; }
+  .box p { margin: 0; }
+  b, .b { font-weight: 700; }
+
+  /* ---------- Slide 1 ---------- */
+  .panel-bg { left: 0; top: 0; width: 3.333in; height: 7.5in; background: url("background.jpeg") center / cover no-repeat; }
+  .panel-overlay { left: 0; top: 0; width: 3.333in; height: 7.5in; background: rgba(11, 31, 68, .78); }
+  .eyebrow { left: .35in; top: .47in; width: 2.68in; height: .38in; font-size: 12pt; font-weight: 700; letter-spacing: .18em; color: var(--sky); }
+  .title { left: .35in; top: .85in; width: 2.68in; height: 1.26in; font-size: 22pt; font-weight: 700; color: #fff; }
+  .customer { left: .35in; top: 2.35in; width: 2.68in; height: .98in; color: #fff; }
+  .customer .name { font-size: 14pt; font-weight: 700; }
+  .customer .scope { font-size: 12pt; }
+  .runs { left: .35in; top: 3.5in; width: 2.68in; height: 3.01in; color: #fff; }
+  .runs .head { font-size: 14pt; font-weight: 700; }
+  .runs .body { font-size: 12pt; }
+  .runs .body p + p { margin-top: 2pt; }
+  .footnote { left: .35in; top: 6.51in; width: 2.68in; height: .52in; font-size: 12pt; color: var(--pale); }
+
+  .period { left: 3.67in; top: .36in; width: 9.17in; height: .57in; font-size: 24pt; font-weight: 700; color: var(--ink); }
+  .pattern { left: 3.67in; top: .91in; width: 9.17in; height: .47in; font-size: 14pt; color: var(--muted); }
+
+  .card { position: absolute; width: 2.94in; height: .79in; background: #fff; padding: .06in .1in; box-shadow: 0 2px 6px rgba(27, 31, 59, .15); line-height: 1.2; }
+  .card .name { font-size: 14pt; font-weight: 700; color: var(--blue); }
+  .card .desc { font-size: 12pt; color: var(--ink); }
+  .step1 { left: 3.67in; top: 1.38in; }
+  .step2 { left: 6.78in; top: 1.38in; }
+  .step3 { left: 9.89in; top: 1.38in; }
+
+  table.grid { position: absolute; border-collapse: collapse; table-layout: fixed; font-size: 12pt; }
+  table.grid th { background: var(--navy); color: #fff; font-weight: 700; text-align: left; padding: 0 .1in; height: .3in; vertical-align: middle; white-space: nowrap; }
+  table.grid td { height: .3in; padding: 0 .1in; vertical-align: middle; color: var(--ink); overflow: hidden; }
+  table.grid tbody tr:nth-child(even) td { background: var(--stripe); }
+  #schedule { left: 3.67in; top: 2.27in; width: 8.89in; }
+  #delivery { left: .5in; top: 2.24in; width: 8.89in; }
+
+  .confirm { left: 3.67in; top: 6.12in; width: 9.17in; height: .85in; background: var(--soft-blue); padding: .08in .1in; box-shadow: 0 2px 6px rgba(27, 31, 59, .15); line-height: 1.2; }
+  .confirm .head { font-size: 14pt; font-weight: 700; color: var(--navy); }
+  .confirm .body { font-size: 12pt; color: var(--ink); }
+
+  /* ---------- Slide 2 ---------- */
+  .slide.internal { background: linear-gradient(135deg, #fff 0%, #fff 70%, #f4f1f5 100%); }
+  .offer { left: .5in; top: .36in; width: 9.62in; height: .57in; font-size: 24pt; font-weight: 700; color: var(--ink); }
+  .badge { position: absolute; left: 10.76in; top: .46in; width: 2.08in; height: .37in; background: var(--navy); color: #fff; border-radius: .06in; font-size: 12pt; font-weight: 700; display: flex; align-items: center; justify-content: center; letter-spacing: .02em; }
+
+  .info { position: absolute; top: 1.07in; width: 2.96in; height: .98in; background: #fff; padding: .08in .1in; box-shadow: 0 2px 6px rgba(27, 31, 59, .15); line-height: 1.2; display: flex; flex-direction: column; justify-content: center; }
+  .info .label { font-size: 12pt; color: var(--muted); }
+  .info .value { font-size: 14pt; font-weight: 700; color: var(--ink); }
+  .info .sub { font-size: 12pt; color: var(--ink); }
+  .info.requestor { left: .5in; }
+  .info.env { left: 3.62in; }
+  .info.swr { left: 6.75in; border: 2px solid var(--blue); }
+  .info.swr .value { color: var(--blue); }
+  .info.pdc { left: 9.88in; }
+  .info.pdc .label { color: var(--muted); }
+
+  .gate { position: absolute; left: 9.56in; width: 3.28in; height: 1.45in; background: var(--soft-blue); padding: .08in .1in; box-shadow: 0 2px 6px rgba(27, 31, 59, .15); line-height: 1.2; }
+  .gate .head { font-size: 12pt; font-weight: 700; color: var(--navy); }
+  .gate .body { font-size: 12pt; color: var(--ink); }
+  .gate.g1 { top: 2.24in; }
+  .gate.g2 { top: 3.82in; }
+  .gate.g3 { top: 5.39in; }
+
+  @page { size: 13.333in 7.5in; margin: 0; }
+  /* Speaker-notes replacement: visible on screen only, never printed or exported to PDF. */
+  .notes { width: 13.333in; margin: 0 auto 24px; background: #fff; padding: .3in .5in; font-size: 11pt; line-height: 1.4; color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+  .notes h2 { font-size: 13pt; color: var(--navy); margin-bottom: 6pt; }
+  .notes h3 { font-size: 11pt; margin: 8pt 0 2pt; }
+  .notes ul { margin-left: 1.2em; }
+  @media print {
+    .notes { display: none; }
+    html, body { background: #fff; padding: 0; }
+    .slide { margin: 0; box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Page 1: customer-facing ================= -->
+<section class="slide" id="slide-1" aria-label="Draft plan (customer-facing)">
+  <div class="abs panel-bg"></div>
+  <div class="abs panel-overlay"></div>
+
+  <div class="box eyebrow">DRAFT FOR REVIEW</div>
+  <div class="box title">{title}</div>
+  <div class="box customer">
+    <p class="name">{customer-name}</p>
+    <p class="scope">{period-scope}</p>
+  </div>
+  <div class="box runs">
+    <p class="head">How each session runs</p>
+    <div class="body">{how-runs}</div>
+  </div>
+  <div class="box footnote">Delivery arrangements subject to confirmation</div>
+
+  <div class="box period">{session-period}</div>
+  <div class="box pattern">One class per proposed day, {time-zone}. Two offerings of each topic, up to 40 attendees per class.</div>
+
+  <div class="card step1"><p class="name">{step1-name}</p><p class="desc">{step1-desc}</p></div>
+  <div class="card step2"><p class="name">{step2-name}</p><p class="desc">{step2-desc}</p></div>
+  <div class="card step3"><p class="name">{step3-name}</p><p class="desc">{step3-desc}</p></div>
+
+  <table class="grid" id="schedule">
+    <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
+    <thead><tr><th>When (ET)</th><th>Session</th><th>Length</th><th>Seats per class</th></tr></thead>
+    <tbody>
+      <!-- One row per proposed session, chronological. Max 10 rows by design. -->
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box confirm">
+    <p class="head">Please confirm by {deadline}</p>
+    <p class="body">Classes to keep, expected seats per class, program contact, champions lead, Copilot licenses in GCC and dates to avoid. Each attendee registers individually.</p>
+  </div>
+</section>
+
+<!-- ================= Page 2: INTERNAL ONLY ================= -->
+<section class="slide internal" id="slide-2" aria-label="Internal plan (internal only)">
+  <div class="box offer">{customer-offer-name}</div>
+  <div class="badge">INTERNAL ONLY</div>
+
+  <div class="info requestor"><p class="label">Requestor</p><p class="value">{csm-name}</p></div>
+  <div class="info env"><p class="label">Environment</p><p class="value">{env}</p><p class="sub">{start-time}</p></div>
+  <div class="info swr"><p class="label">Submit SWR by</p><p class="value">{deadline-internal}</p></div>
+  <div class="info pdc"><p class="label">Est. PDc</p><p class="value">{work-calculation}</p></div>
+
+  <table class="grid" id="delivery">
+    <colgroup><col style="width:16.66%"><col style="width:16.66%"><col style="width:16.66%"><col style="width:16.66%"><col style="width:16.66%"><col style="width:16.7%"></colgroup>
+    <thead><tr><th>When (ET)</th><th>Catalog item</th><th>Topic</th><th>Length / seats</th><th>Trainer</th><th>Est. PDc</th></tr></thead>
+    <tbody>
+      <!-- One row per proposed delivery session, chronological. Max 10 rows by design. -->
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="gate g1"><p class="head">Gate: GCC feature check</p><p class="body">{features}</p></div>
+  <div class="gate g2"><p class="head">Gate: format and curation</p><p class="body">{format}</p></div>
+  <div class="gate g3"><p class="head">Gate: staffing and policy</p><p class="body">{readiness}</p></div>
+</section>
+
+<!-- ================= Notes (screen only, not printed) ================= -->
+<aside class="notes" id="notes" aria-label="Notes (internal, not printed)">
+  <h2>Notes (internal, not printed)</h2>
+  <h3>Sources and validation dates</h3>
+  <ul><li>{notes-sources}</li></ul>
+  <h3>Assumptions and open items</h3>
+  <ul><li>{notes-assumptions}</li></ul>
+  <h3>PDc calculation and overflow detail</h3>
+  <ul><li>{notes-calculation}</li></ul>
+</aside>
+
+</body>
+</html>
