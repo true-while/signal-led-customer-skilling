@@ -103,7 +103,7 @@ Replace the following placeholders:
 | `{session-period}` | Number of sessions and proposed delivery date range. | Eight live sessions, Aug 6 to Sep 10; Two 90-minute sessions, Aug 12 |
 | `{time-zone}` | Customer's delivery time zone. | Central Time (CT); Mountain Time (MT) |
 | `{deadline}` | Full date by which customer confirmation is required. | Friday, July 12, 2030; Wednesday, July 10, 2030 |
-| `{how-runs}` | Three to five short statements describing delivery format, learning activities, environment limitations and practical application. | Live instructor-led demonstrations; No hands-on labs in this environment; Customer-relevant scenarios; Apply skills to everyday work |
+| `{how-runs}` | Three to five short statements describing delivery format, learning activities, environment limitations and practical application. Include one statement of the delivery language from the input (for example the target language and any English fallback), written in plain customer wording. | Live instructor-led demonstrations; No hands-on labs in this environment; Customer-relevant scenarios; Delivered in the customer's language, English if unavailable |
 | `{step1-name}` | Name of the first learning theme: a customer-friendly group of related sessions, not a catalog code. Keep it to 25 characters or fewer. | Create in your apps; Foundations |
 | `{step1-desc}` | One short line on what the first theme covers, using only the customer's actual session topics. | Topic A, Topic B and Topic C in the app |
 | `{step2-name}` | Name of the second learning theme. | Work across tools; Go deeper |

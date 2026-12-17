@@ -83,7 +83,7 @@ High confidence requires relevant, current, attributable evidence and no materia
 
 ## Delivery and feasibility contracts
 
-`DeliveryConstraints` includes preferred date windows, fixed versus preferred milestones, named teaching time zone, local start/end limits, teaching language, modality, location if needed, accessibility, blackout dates, applicable business calendar and customer practice capacity. Each decision-bearing item is an Evidence value. Do not infer a teaching zone from a trainer home country. Resolve ambiguous and nonexistent daylight-saving local times before offering a precise schedule.
+`DeliveryConstraints` includes preferred date windows, fixed versus preferred milestones, named teaching time zone, local start/end limits, teaching language, modality, location if needed, accessibility, blackout dates, applicable business calendar and customer practice capacity. The teaching language is resolved by the reference 04 "Delivery language" rules and carries its evidence class (customer-confirmed request, proposed assumption inferred from the language of the customer's inputs, or English default) and any fallback language. Each decision-bearing item is an Evidence value. Do not infer a teaching zone from a trainer home country. Resolve ambiguous and nonexistent daylight-saving local times before offering a precise schedule.
 
 `CatalogMapping` includes mapping_id, package_id/version, objective, catalog_id, official_title/version, explicit_pd_flag, active_status, official_duration_value/unit, standard_format, language, modality, audience, prerequisites, supported_environment and field-level source evidence. Its state is pending, eligible, ineligible or quarantined. Proposed topics and block lengths occupy separate fields.
 
