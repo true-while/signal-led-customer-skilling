@@ -63,6 +63,8 @@ https://esiadmin.crm.dynamics.com/main.aspx?appid=722b5c82-0825-40db-b769-3603d1
 
 **S-PDCRULE:** PDc estimating rule supplied and approved by the skill owner, Gauthier Choquet, on November 11, 2026: 1 PDc per trainer delivery day, plus 1 prep PDc per virtual delivery line, plus 2 travel PDc per in-person delivery, with worked examples of 5 PDc for a 3-day in-person CIE immersion and 4 PDc for a 2-day on-site immersion. It is a planning estimate rule, not an approved system calculation.
 
+**S-PDCSUFFIX:** User-supplied update on 2026-12-17: classes with different suffixes of the same course require one prep day per trainer, not per class. Reference 04 defines the planning treatment and unresolved allocation gates. This update is not evidence of an approved system calculation or organizational policy approval.
+
 **S-DECK:** User-linked presentation. Content and title were not read because sensitivity-label verification failed. No slide content is reconstructed or attributed in this specification. A future authorized readable copy may be reconciled as a separately logged change.
 
 ## Historical data exclusion

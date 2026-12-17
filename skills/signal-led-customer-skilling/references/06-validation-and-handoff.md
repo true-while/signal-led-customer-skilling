@@ -23,6 +23,10 @@ Version 0.4.0-draft (2026-11-11, November 11, 2026), approved by the skill owner
 
 The advisory, read-only and draft-only boundary, logical output contract 1.0 (with additive optional fields), the two-lens learning design and the intake contract are unchanged. Test cases E20 to E24 below are planned, not executed.
 
+## Shared suffix prep change record
+
+The user supplied a PDc estimating exception on 2026-12-17: different suffix variants of the same course share one prep day per delivering trainer rather than one per class. Apply it as specified in reference 04; the November 11 baseline above remains historical. This is a planning estimate, not evidence of an approved system total. The cases below are planned, not executed.
+
 ## Validation status and method
 
 This document is an authoring specification, not an installed or connected skill. The cases below are a **planned acceptance matrix**, not reported executions. Local structural, reference and static-safety checks may be recorded separately in the document's authoring-check summary. No live catalog, budget, capacity, scheduling or messaging flow is exercised to validate this draft.
@@ -77,6 +81,9 @@ All cases are NOT RUN unless a later dated execution record says otherwise. Synt
 | E20 edge | esiadmin catalog read returns an active, MTT indicator item with esi_pdceligible = false, or a mismatch between esi_standardduration and msdyn_estimatedduration | Not PD eligible; no PDc-backed line for that item; duration mismatch flagged for owner validation; no guessed substitute course. |
 | E21 edge | PDc forecast for a 3-day in-person CIE immersion, a 2-day on-site immersion and a 3-day virtual line in two different budget months | 3 + 2 = 5, 2 + 2 = 4 and 3 + 1 = 4 Est. PDc with Built from text; no prep on in-person lines unless the user confirms it; separate monthly subtotals and a labeled estimate grand total; moderator shown as not included; no approved system total claimed. |
 | E22 edge | Class cap of 200 on a virtual delivery day; user has not selected a moderator | Moderator choice prompted; moderator shown as not included; selecting Yes adds 1 PDc per trainer delivery day. |
+| E36 edge | One trainer delivers `MS-4018.S02`, `MS-4018.S` and `MS-4018.S07+S06` virtually on three separate days in one budget envelope; prep date and family are evidenced | 3 delivery + 1 shared prep = 4 Est. PDc; grouped class IDs link to one prep allocation in its actual month, without duplicate row or slide totals. |
+| E37 edge | The same three virtual variants are delivered by two trainers across three trainer delivery days | 3 delivery + 2 prep = 5 Est. PDc, one prep per delivering trainer; an unused backup adds no prep. |
+| E38 edge | Different base courses, an unresolved `4018.S07+S06` prefix, an unassigned trainer, or variants spanning budget envelopes | Different courses do not share prep; unresolved family or trainer makes the affected estimate pending; cross-envelope sharing and allocation require confirmation. Monthly subtotals do not silently assign undated prep or transfer credits. |
 | E23 edge | AMS bench free/busy shows several clear trainers, one trainer in Brazil with a late local window and one tentative-only trainer | Four-way classification; late window flagged; one primary trainer plus backups chosen from free and qualified trainers, never assumed from the requester; bench as reserve only; qualification and later-wave calendars gate listed; no hold, booking or calendar write; names on internal view only. |
 | E30 edge | The requester is on the bench and free, but not qualified for one item; another trainer is qualified Preferred and free for all items | The other trainer is primary; the requester is not named for that item; reason recorded. |
 | E31 edge | No single trainer is free and qualified for all classes | The trainer covering the most classes is primary; one second trainer covers all remaining classes; 1 or 2 backups named; coverage per class listed. |

@@ -103,7 +103,7 @@ Preserve separate detail for prep/travel, content permission, registration minim
 | **{month} subtotal** | | {days} | | {Est. PDc} | | | | | | |
 | **Grand total (estimate)** | | {days} | | {Est. PDc} | | | | | | |
 
-Apply the reference 04 estimating rule: 1 PDc per trainer delivery day, plus 1 prep PDc per virtual delivery line, plus 2 travel PDc per in-person delivery. If prep was added to an in-person line, note that the user confirmed it. Keep each budget month separate with its own subtotal; the grand total is a planning sum, not fungible or transferable monthly credit. Reconcile every source category and show exclusions. Every value is an estimate; a hypothetical estimate is not a commitment or system total.
+Apply the reference 04 estimating rule: 1 PDc per trainer delivery day, virtual prep per line except for one shared prep PDc per trainer and confirmed multi-suffix course family, and 2 travel PDc per in-person delivery. Record the trainer, base course, grouped class IDs and the single prep allocation; link other class rows to it without double-counting. Place prep in its evidenced month and budget envelope, or mark allocation pending; do not infer cross-envelope sharing. If prep was added to an in-person line, note that the user confirmed it. Keep each budget month separate with its own subtotal; the grand total is a planning sum, not fungible or transferable monthly credit. Reconcile every source category and show exclusions. Every value is an estimate; a hypothetical estimate is not a commitment or system total.
 
 ## Template D: Customer-view draft
 
@@ -182,7 +182,7 @@ Append this block to every result that proposes delivery sessions, as the last s
 | Delivery rows | One row per session from the runbook and rota: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc |
 | Speaker notes | Source IDs, read times, assumptions, PDc arithmetic and the open-gate list |
 
-Before handoff, recount sessions, seats and PDc against the ledger and confirm that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.
+Before handoff, recount sessions, seats and PDc against the ledger and confirm that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. Count shared prep only once in the delivery rows and once in their PDc summary, explaining its allocation in the speaker notes; do not copy the same prep credit to every related session. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.
 
 ## Citation and final-review rules
 
