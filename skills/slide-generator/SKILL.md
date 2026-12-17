@@ -19,7 +19,7 @@ metadata: {
 
 ## Output format
 
-The default and only automatic output is the PowerPoint deck built from `template/template.pptx`. Use the HTML template (`template/template.html`) only when the user or the calling skill explicitly asks for HTML output (for example "create it as HTML" or "HTML version"). Never choose HTML on your own, never produce both unless both are requested, and if the request is silent about the format, produce the PowerPoint deck. The HTML steps are in the final section, "Optional HTML output". Everything else in this file applies to both formats: the "page 1 / page 2" wording in the limits tables means slide 1 / slide 2 in the deck.
+The default and only automatic output is the PowerPoint deck built from `template/template.pptx`. Use the HTML template (`template/template.html`) only when the user or the calling skill explicitly asks for HTML output (for example "create it as HTML" or "HTML version"). Never choose HTML on your own, never produce both unless both are requested, and if the request is silent about the format, produce the PowerPoint deck. The HTML steps are in the final section, "Optional HTML output". Content and data rules apply to both formats; the PowerPoint file handling and table formatting steps apply only to PowerPoint. The "page 1 / page 2" wording in the limits tables means slide 1 / slide 2 in the deck.
 
 ## Input source
 
@@ -36,17 +36,17 @@ Use `template.pptx` as the base presentation from folder `template`. Replace all
 1. **Never edit the template in place.** Treat `template/template.pptx` as read-only. Create a working copy named `<Customer>-<MM-DD-YY>.pptx` in the user's working or output folder, not inside the plugin folder. `<Customer>` is the customer name from the input with spaces replaced by underscores and only letters, digits and underscores kept (for example `Contoso_Learning_Academy`). `<MM-DD-YY>` is the generation date from the actual run timestamp in the user's time zone, with two digits each for month, day and two-digit year (for example `Contoso_Learning_Academy-12-16-26.pptx`). Never use the date of a source document, a session date or an example. If the file already exists, add a numeric suffix such as `-2` before the extension instead of overwriting it.
 2. **Check the copy before editing.** Confirm that the copy exists and opens, and that it has the same two slides as the template. If the copy fails, report the error text and the path you tried, retry once in a different writable location, and stop if that also fails. Never continue on a file whose state is unknown, and never report a deck as generated when a copy or edit step returned an error.
 3. **Edit only the copy, in as few passes as possible.** Collect every replacement first, apply them together, and check the result of each edit step. If an edit step reports an error, reopen the file, find which replacements applied, and redo only the missing ones. Do not repeat an edit that already succeeded.
-4. **Verify after editing.** Reopen the saved file and read the text of both slides. Confirm that no `{` or `}` placeholder remains, that no text from the template's original customer remains, and that the session count, dates, seats and PDc total match the input. Report the file name and location, plus any field left as **TBD** or **Pending confirmation**.
+4. **Verify after editing.** Reopen the saved file and read the text of every slide, including any continuation slides. Confirm that no `{` or `}` placeholder remains, that no text from the template's original customer remains, and that the session count, dates, seats and PDc total match the input. Render and visually inspect every slide as described below; text extraction alone does not establish that the layout fits. Report the file name and location, any field left as **TBD** or **Pending confirmation**, and the visual verification status.
 5. **Do not leave extra files.** Remove temporary files you created. Return only the final deck.
 
 ### Table capacity and fit
 
-The template's two schedule tables are designed for a header row plus 10 session rows, and they sit above the bottom margin and the other shapes on the slide.
+The template's two schedule tables have a header and 10 session rows. Capacity is an upper bound, not a guarantee of fit: wrapped text can make even fewer rows overflow.
 
-- Up to 10 sessions: fill the existing rows as designed.
-- 11 to 12 sessions: add rows by copying an existing row, then reduce the table font by one step and the row height just enough that the table stays above the bottom margin and does not overlap any other shape.
-- More than 12 sessions: do not shrink the text further. Combine sessions that share a date and topic into one row, or split the schedule over a continuation slide with the same layout and header, and say so in the speaker notes.
-- After editing, confirm that each table's bottom edge is inside the slide and clear of other shapes. Keep text short (for example "Tue Aug 6, 2:00 PM" and "Topic A + Topic B") before reducing font sizes. Never shrink text below a readable size or truncate a value silently.
+1. **Format every populated cell explicitly.** After inserting or replacing text, set every text run in each populated header and data cell to 12 pt; do not rely on inherited table, paragraph or theme formatting. Set each cell's left and right margins to 0.05 in and top and bottom margins to 0.03 in. Preserve the template's font family, header emphasis, colors and alignment. Reset paragraph spacing before and after to zero; apply the same formatting to copied rows and continuation tables. Check the saved run sizes and margins after reopening.
+2. **Fit to the available table area.** Retain the original table position and width. Set nonzero row heights: start with 0.30 in for the header and each populated session row, adjusting for wrapped text. Keep the table within its original 3.30 in height and clear of other shapes; do not count on PowerPoint to shrink a row below its text and margins. Remove unused rows. Shorten wording without changing meaning, and retain every session, date, time, seat count and other required value. Do not truncate or drop content.
+3. **Split when needed.** If the table still cannot fit at 12 pt, including when there are 10 or fewer sessions, split the remaining rows over one or more continuation slides instead of shrinking the font. Use the same appropriate customer or internal template layout and repeat the column header. Keep the two original slides in place and append continuation slides, clearly labeled as customer schedule or **INTERNAL ONLY** delivery schedule, as appropriate; never place internal data on a customer continuation. Preserve chronological order within each schedule, include each session exactly once per applicable table, and record the split in speaker notes. Recount sessions, seats and PDc across all relevant slides. If a single session cannot fit on a fresh continuation without losing required information, stop and report the unresolved fit rather than producing endless continuations or claiming success.
+4. **Render and inspect.** After saving, render every slide, including continuations, to images with an available local presentation renderer, and visually inspect each image at a readable scale. Keep temporary renders local and subject to the source material's sharing restrictions. Check that cell text is readable and not clipped, rows and table boundaries stay within the slide and their reserved area, and tables do not overlap the confirmation box, gate cards or other content. Correct any issue, save, reopen and render again until all slides pass. If rendering or inspection is unavailable or fails, explicitly report that visual fit is **not verified** and the reason; never report a visual pass based only on extracted text or shape coordinates.
 
 ### Content length limits (prevent overlap)
 
@@ -85,7 +85,7 @@ Every placeholder sits in a fixed-size box with no auto-fit, so text that is too
 How to apply the limits:
 - Shorten by rewording. Use the shortest accurate customer wording, for example "Chat, Notebooks, Outlook" instead of a full session title, and "12 PDc: 6 delivery + 6 prep; 3 MTTs" instead of a full calculation.
 - Move the detail that does not fit to the speaker notes (PDc arithmetic, date ranges and risks, source and validation dates) and keep the on-slide text a summary. Never drop a gate, an open approval or a required warning to save space.
-- Do not shrink fonts, widen boxes or move shapes to make long text fit. Fonts change only for the table rule above.
+- Do not shrink fonts, widen boxes or move shapes to make long text fit. Use the table formatting and continuation rule above for schedule tables.
 - If a value must stay long (for example a customer name), abbreviate it consistently on the slide and give the full name in the speaker notes.
 - Before saving, count every field against this table, shorten any that exceed it, and recheck after editing. If the template's box sizes or fonts change, recompute the limits as characters per line = (box width in inches minus 0.2) x 72 / (font size x 0.5), and lines = box height in points / (font size x 1.2).
 
@@ -176,8 +176,8 @@ Create one row per proposed delivery session or offering, sorted chronologically
 - Distinguish proposed, confirmed, approved and booked arrangements.
 - Recalculate session counts, seat capacity and PDc estimates from actual inputs and applicable policies.
 - Record sources, validation dates, assumptions and detailed calculations in speaker notes.
-- Preserve the template's layout, fonts, colors and visual hierarchy. Keep text concise and within the content length limits, and prevent overflow (see Table capacity and fit).
-- Keep slide 1 customer-facing and slide 2 strictly **INTERNAL ONLY**.
+- Preserve the template's layout, fonts, colors and visual hierarchy, except for the explicit table-cell sizing and margins above. Keep text concise and within the content length limits, and prevent overflow (see Table capacity and fit).
+- Keep slide 1 and its continuations customer-facing and slide 2 and its continuations strictly **INTERNAL ONLY**.
 - Verify that no unresolved placeholders (including `{step1-name}` to `{step3-desc}`) or previous customer data remain before returning the presentation. Search every slide's text for `{`, `}`, "GCC", "Researcher", "Excel", "40 attendees" and other leftovers from the template's original customer, and keep them only when the plan truly says so.
 
 ## Optional HTML output
