@@ -113,7 +113,7 @@ Apply authority, exact subject, applicability/effective date and scope before re
 - Catalog facts come from the authorized catalog and the authoritative owner for fields it does not contain.
 - Credits, allocations and approvals come from the approved program systems and governing policy owners.
 - Bookings and holds come from Delivery Ops or the authorized operational booking source.
-- Qualifications come from the esiadmin trainer qualification list (Qualified Ready rows, S-QUALIFICATION in reference 07) for the exact content/version, with MTTM as the owner of its meaning.
+- Qualifications come from the esiadmin trainer qualification list (Qualified Ready or Qualified Preferred rows, S-QUALIFICATION in reference 07) for the exact content/version, with MTTM as the owner of its meaning.
 - Business outcomes and permitted use come from the customer sponsor, process, technical, data and policy owners within their authority.
 - Reports support only the measures, filters, populations and periods actually returned. A visual, metadata timestamp and dataset refresh are different evidence.
 - The operating plan is design context and a historical policy summary. It is not live catalog, budget, capacity or approval evidence.
@@ -131,7 +131,7 @@ The names below are roles, not invented callable tools. Discover the available i
 | Catalog read | Explicit PD field and required mapping fields, with refresh/scope | Authorized export with owner attestations for missing fields. |
 | Policy read | Governing sections, versions, effective scope and conflicts | Historical snapshot plus an unresolved policy gate. |
 | Metrics read | Approved cohort aggregates, definitions, windows and filters | Customer-confirmed evidence and a proposed baseline plan. |
-| Qualification/capacity read | Exact qualification (Qualified Ready, excluding the HILT, VILT and Blended learning modality characteristics) and operational candidate checks | Indicative report signal, not a matched resource. |
+| Qualification/capacity read | Exact qualification (Qualified Ready or Qualified Preferred, excluding the HILT, VILT and Blended learning modality characteristics) and operational candidate checks | Indicative report signal, not a matched resource. |
 | Budget read | Monthly authoritative position and approval evidence | Unknown feasibility and conditional demand scenario. |
 | Date arithmetic | Current timestamp, named zone and applicable business calendar | Relative windows; no invented business-day cutoff. |
 | Draft artifact creation | New requested draft, approved storage and protection | In-chat draft or source text for the document capability. No sharing. |
