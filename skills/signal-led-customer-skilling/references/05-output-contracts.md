@@ -28,7 +28,7 @@ Empty scenarios or ledger arrays are permitted only when delivery is out of scop
 | LearningPathSelection | primary_path or conditional_paths, priority_reason, evidence_ids, audience, intended_task, intended_outcome, assessment, prerequisite_if_needed, alternative_considered, transfer_condition, gate_ids |
 | PackageDesign | package_id/version, cohort_id, outcome, objectives, entry_gates, proposed_sequence, customer_practice, assessment, mapping_ids, exclusions, exit_evidence, owner_role |
 | DeliveryScenario | scenario_id, wave_id, cohort_id, package/mapping versions, proposed_topic, proposed_block_length, official_duration/unit, planned_hours, proposed_week, date/window, teaching_zone, language, modality, capacity_option_id/state/as_of, prep/travel/extras, assumptions, tradeoffs, classes_per_day?, official_class_length?, max_seats_per_class?, daily_seat_capacity?, core_team_assignment? |
-| TrainerAvailability (internal only) | trainer, team/manager, home_timezone, local_teaching_window, late_window_flag, per_day_free_busy, classification (`clear_all_days`, `tentative_holds_only`, `partly_free` or `not_free`), already_supports_customer, proposed_role (`core_first_wave`, `core_scale_or_second_track` or `reserve`), qualification_status, read_at, source_id |
+| TrainerAvailability (internal only) | trainer, team/manager, home_timezone, local_teaching_window, late_window_flag, per_day_free_busy, classification (`clear_all_days`, `tentative_holds_only`, `partly_free` or `not_free`), already_supports_customer, proposed_role (`primary`, `second`, `backup` or `reserve`), classes_covered, qualification_status (per catalog item: `qualified_preferred`, `qualified_ready`, `not_listed`, `read_denied` or `not_checked`), selection_reason, read_at, source_id |
 | Gate | gate_id, scope, domain, state, blocking_effect, evidence_ids, reason, owner_role, next_action, due_date or relative_checkpoint, closure_evidence_required |
 | MonthlyLedgerLine | line_id, scenario_id, month, region/CSL/CSD/account anchor, line_type, mapping_id, Days, Quantity, estimate_basis, built_from, estimated_credits, approved_system_credits, extras, moderator_status, source_budget_position, feasibility, approval_ref, exclusions |
 | NextAction | action_id, proposed_action, owner_role, dependency, deadline_basis, evidence_needed, execution_status=`not_performed` |
@@ -81,14 +81,14 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 **Trainer availability and continuity (internal only).** Render after the runbook table when delivery days are proposed:
 
 - Bench searched: all AMS MTTs under Erin Jacobsen, resolved from the org chart at {read_at}; {count} trainers; teaching zone {zone}; proposed days {dates}.
-- Proposed core team: {trainer A} (first wave, {reason, for example already supports the customer}); {trainer B, if any} (first wave); {trainer C} (scale or second-track trainer). One trainer per delivery day by default.
+- Proposed trainers (reference 04 selection order, never assumed from the requester): primary {trainer A} ({reason: for example qualified preferred for all items and clear on all days}); second {trainer B, only if the primary cannot cover every class} (classes covered {list}); backups {backup 1} and {backup 2, if any} (classes covered {list}). One trainer per delivery day by default. Classes with no free and qualified trainer: {list or none}.
 - Reserve: the wider AMS bench, listed by classification only as needed.
 
-| Trainer | Team | Local window and late flag | Free/busy per proposed day | Classification | Proposed role | Qualification status |
-| --- | --- | --- | --- | --- | --- | --- |
-| {name} | {manager} | {local start and end; late or not late} | {day: free, tentative or busy} | {clear all days, tentative holds only, partly free or not free} | {core first wave, core scale or second track, reserve} | {qualified_ready, not_listed, read_denied or not_checked} |
+| Trainer | Team | Local window and late flag | Free/busy per proposed day | Classification | Proposed role | Qualification status (per item) | Classes covered |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| {name} | {manager} | {local start and end; late or not late} | {day: free, tentative or busy} | {clear all days, tentative holds only, partly free or not free} | {primary, second, backup or reserve} | {qualified_preferred, qualified_ready, not_listed, read_denied or not_checked} | {classes} |
 
-Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read (`qualified_ready`, `not_listed`, `read_denied` or `not_checked`), with the read time.
+Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read, with the read time. Never list an unqualified or unchecked trainer as primary, second or backup.
 
 Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses.
 
@@ -175,7 +175,7 @@ Append this block to every result that proposes delivery sessions, as the last s
 | PDc calculation | Monthly PDc ledger totals by month, built-from split, MTT count, moderator status |
 | Feature availability and fallbacks | Sector or environment gates |
 | Format and curation | Delivery format, curation, lab availability and exclusions from the package design and catalog notes |
-| Staffing and policy readiness | Proposed and backup trainers from the continuity core team and rota, qualification status, registration limits, open gates and owners |
+| Staffing and policy readiness | Primary, second (if any) and backup trainers with the classes each covers, from the reference 04 selection, qualification status, registration limits, open gates and owners |
 | Environment gate name | The real environment gate wording used in the gates table |
 | Delivery rows | One row per session from the runbook and rota: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc |
 | Speaker notes | Source IDs, read times, assumptions, PDc arithmetic and the open-gate list |
