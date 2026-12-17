@@ -8,19 +8,41 @@ The policy values below are the operating plan's **11 November 2026 baseline**, 
 
 For each proposed learning objective:
 
-1. Read the ESI catalog from the esiadmin Dataverse source described below, or, if that read is denied or fails, an authorized ESI Catalog export or query that explicitly exposes PD. Record exact scope, retrieval time, refresh if known and the evidence for each required field.
-2. Require PD = Yes and active status, plus exact identifier/title/version, official duration/unit, format, audience, prerequisites, language, modality and supported environment. Validate fields absent from the catalog with their authoritative owner. Missing fields remain pending; known incompatible fields make the mapping ineligible.
+1. Read the catalog from the ordered sources in "Catalog sources and order" below: the esiadmin Dataverse table first, the ESI Catalog report second as the fallback, and the public backup portal third. Use the first source that returns the required fields, and record which source answered. Record exact scope, retrieval time, refresh if known and the evidence for each required field.
+2. Require PD = Yes and the availability rule below (active, or retiring after the proposed delivery date), plus exact identifier/title/version, official duration/unit, format, audience, prerequisites, language, modality and supported environment. Validate fields absent from the catalog with their authoritative owner. Missing fields remain pending; known incompatible fields make the mapping ineligible.
 3. Preserve official duration separately from conceptual learning blocks. Do not infer a day count from an hour value without an authorized delivery interpretation.
 4. Match the package outcome and actual environment. Government environments require explicit support, not commercial parity assumptions.
 5. Recheck on retirement, version, audience, environment, format or date changes. Quarantine affected mappings and propose reapproval.
 
-**Resolver boundary:** `skilling-catalog`, if available, may enrich discovery only. Its MTT Indicator is not proof of PD = Yes. Its card-only presentation contract must not replace this skill's dual-view contract. If it cannot return the explicit PD field and required evidence, retain pending eligibility and use the esiadmin catalog read below, or an authorized catalog export/owner validation if that read is denied or fails. Never infer missing eligibility from a public Learn page, professional-development day metric or another report's course join.
+**Resolver boundary:** `skilling-catalog`, if available, may enrich discovery only. Its MTT Indicator is not proof of PD = Yes. Its card-only presentation contract must not replace this skill's dual-view contract. If it cannot return the explicit PD field and required evidence, retain pending eligibility and continue down the source order below, or use an authorized catalog export/owner validation if every source is denied or fails. Never infer missing eligibility from a public Learn page, professional-development day metric or another report's course join.
+
+### Catalog sources and order
+
+| Order | Source | Use |
+| --- | --- | --- |
+| 1 (primary) | The esiadmin Dataverse table `msdyn_incidenttype` (Catalog Items), described below | Authoritative catalog evidence, including PD eligibility and the status and retirement fields. Read with a SQL SELECT (`ExecuteSql`) against target `esiadmin`. |
+| 2 (fallback) | The Power BI "ESI Catalog" report (S-CATALOG in reference 07) | Used when the esiadmin read is denied or fails, or does not expose a required field (for example the retirement date), and the report returns that field. It may be view-only in a given run. |
+| 3 (last resort) | The public backup portal reached through `skilling-catalog` (S-PORTAL in reference 07) | Retirement screen and discovery only. It carries no PD flag, MTT indicator or capacity fields, so PD = Yes stays pending. |
+
+A denied or failed read stops that path only; move to the next source with no alternate identity, permission escalation or protection downgrade. Never mix values between sources for the same field without labelling each. If sources disagree on status or retirement, treat the item as conflicting until the owner resolves it.
+
+### Class availability rule (apply per proposed delivery date)
+
+Apply this rule to every proposed class and to each of its proposed delivery dates, using the date from the plan, not the run date:
+
+1. **Eligible on that date** when the item has status Active, or when it carries a retirement date that is later than that proposed delivery date.
+2. **Ineligible** when the item is retired (status Inactive or Retired with no retirement date later than the delivery date), or when its retirement date is on or before the proposed delivery date, even if its status is still Active. Do not propose it; flag it and propose a remap with reapproval.
+3. **Pending** when status and retirement date cannot be read. Never assume active.
+4. **Retiring soon:** when the retirement date is later than the delivery date but within the plan window (or within 90 days after the last delivery, if the owner has defined no other period), keep the item eligible and add the retirement date to the gates and the internal notes.
+5. In the third source, which has no dates, an item is eligible only if the portal does not mark it retired (not on a `-table-r` retired page). That is a retirement screen only: the item stays pending for PD eligibility and the availability gate stays pending until a higher source confirms status and retirement date.
+
+Record for each class: the source used, the status, the retirement date (or "none"), each proposed delivery date and the result (eligible, ineligible, retiring soon or pending).
 
 ### ESI catalog source (as of November 2026)
 
-The authoring source originally reported denied catalog/model reads on the Power BI "ESI Catalog" report under Read-only permission. As of November 2026 the ESI catalog is directly readable, read-only, in the esiadmin Dataverse environment, table `msdyn_incidenttype` (Catalog Items). Read it with a SQL SELECT (`ExecuteSql`) against target `esiadmin`. Prefer this source over the Power BI "ESI Catalog" report, which the user can only read without Build permission.
+The ESI catalog is directly readable, read-only, in the esiadmin Dataverse environment, table `msdyn_incidenttype` (Catalog Items). Read it with a SQL SELECT (`ExecuteSql`) against target `esiadmin`. The authoring source originally reported denied catalog/model reads on the Power BI "ESI Catalog" report under Read-only permission, so that report is the fallback and may be viewable but not queryable in a given run.
 
-**Filter:** statecode = 0, statuscode equal to the Active status reason, and esi_isattindicator = true. Confirm column names and the Active status value with `DESCRIBE msdyn_incidenttype` on the target if a query is refused.
+**Filter:** esi_isattindicator = true, and either (statecode = 0 and statuscode equal to the Active status reason) or esi_retirementdate later than the proposed delivery date. Read statecode, statuscode and esi_retirementdate for every returned row and apply the availability rule above per delivery date, because a row that passes the query can still be retiring before a later session. Confirm column names and the Active status value with `DESCRIBE msdyn_incidenttype` on the target if a query is refused.
 
 | Field | Authoritative catalog evidence |
 | --- | --- |
@@ -50,7 +72,7 @@ Use these fields as authoritative catalog evidence for the current run. Seat lim
 
 All of the above were active, MTT indicator and PDc eligible at that check.
 
-**Fallback:** if the esiadmin read is denied or fails, record the denial or error, keep every affected mapping as pending, and fall back to the existing pending mapping behaviour (authorized export or owner validation request). Discover actual permissions on each run. A denial stops that access path; no alternate identity, permission escalation or protection downgrade is attempted.
+**Fallback:** if a source is denied or fails, record the denial or error and move to the next source in the order above. If every source is denied or fails, keep every affected mapping as pending, and fall back to the existing pending mapping behaviour (authorized export or owner validation request). Discover actual permissions on each run. A denial stops that access path; no alternate identity, permission escalation or protection downgrade is attempted.
 
 ## Capacity states
 

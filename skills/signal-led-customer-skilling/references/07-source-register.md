@@ -37,11 +37,19 @@ https://microsoft.sharepoint.com/teams/EnterpriseSkillsInitiative600/Shared%20Do
 
 Owner follow-up references recorded in that source: https://aka.ms/esislas and https://aka.ms/ESIClassCapacities
 
-**S-CATALOG:** ESI catalog. As of November 2026 the authoritative runtime source is the esiadmin Dataverse environment, table `msdyn_incidenttype` (Catalog Items), read-only through a SQL SELECT against target `esiadmin`, filtered to statecode = 0, statuscode Active and esi_isattindicator = true. Authoritative fields: msdyn_name, esi_title, statuscode, esi_isattindicator, esi_pdceligible (the PD = Yes gate), esi_standardduration and msdyn_estimatedduration (minutes), esi_viltminimumcapacity and esi_viltmaximumcapacity, esi_deliverytypessupported, esi_catalogitemtype, esi_externalurl, msdyn_description and esi_audienceprofile. Example facts were verified on November 11, 2026 (see reference 04); they are examples only and must be revalidated on each run. PD = Yes remains the user-defined authoritative eligibility gate for this design. If the esiadmin read is denied or fails, mappings stay pending with no permission escalation.
+**S-CATALOG:** ESI catalog, read from three ordered sources (reference 04, "Catalog sources and order"). Authoritative fields: msdyn_name, esi_title, statecode, statuscode, esi_retirementdate, esi_isattindicator, esi_pdceligible (the PD = Yes gate), esi_standardduration and msdyn_estimatedduration (minutes), esi_viltminimumcapacity and esi_viltmaximumcapacity, esi_deliverytypessupported, esi_catalogitemtype, esi_externalurl, msdyn_description and esi_audienceprofile. A class is available on a proposed delivery date when its status is Active or its retirement date is later than that date (reference 04, "Class availability rule"). Example facts were verified on November 11, 2026 (see reference 04); they are examples only and must be revalidated on each run. PD = Yes remains the user-defined authoritative eligibility gate for this design. If every source is denied or fails, mappings stay pending with no permission escalation.
 
-Secondary source: the Power BI "ESI Catalog - Report" below. It was resolved during the earlier plan work, but metadata/model reads were denied under Read-only access, and the user can only read it without Build permission. Use it only when the esiadmin read is unavailable and an authorized export exposes the required fields.
+1. **Primary: the esiadmin Dataverse environment**, table `msdyn_incidenttype` (Catalog Items), read-only through a SQL SELECT against target `esiadmin`, filtered to esi_isattindicator = true and either (statecode = 0 and statuscode Active) or esi_retirementdate later than the proposed delivery date.
+
+https://esiadmin.crm.dynamics.com
+
+2. **Fallback: the Power BI "ESI Catalog - Report".** Earlier plan work found its metadata and model reads denied under Read-only access (the user can only read it without Build permission), so a run may only be able to view it. Use it when the esiadmin read is denied or fails, or lacks a required field.
 
 https://msit.powerbi.com/groups/me/reports/70feecbd-3e22-4ad6-8025-b125088db249/bdf9dfc74090d905a945?experience=power-bi
+
+**S-PORTAL:** 3. **Last resort: the tpm-cheat-sheets backup portal**, through the `skilling-catalog` skill. It is public, static and community-maintained, and carries no PD flag, MTT indicator, dates or capacity. Use it only to confirm an item is not marked retired (not on a `-table-r` page); PD eligibility and the availability gate stay pending.
+
+https://true-while.github.io/tpm-cheat-sheets/
 
 **S-CAPACITY:** MTTM-Dashboard, Trainer Team workspace, Booking Year View. Earlier reads were filtered unaccounted-day signals; dataset refresh was not verified. They were not qualified slots, holds, PDc or employee-performance measures.
 
