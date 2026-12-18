@@ -103,6 +103,40 @@ envelope.**
   block. No separate `esi_nondeliverytimeentries` read (trim).
 - **Ambiguity / not-found / unavailable** — return `status` + `candidates` / `diagnostics`; never guess, never ask.
 
+#### Qualification Lookup
+**Purpose:** Retrieve verified MTT course qualifications and authorized teaching languages from Dynamics 365 Dataverse (esiadmin).
+
+**Proposed mode:** qualifications
+
+**Requirements:**
+- Use confirmed Dataverse relationships only.
+- Validate trainer-to-qualification relationships.
+- Validate qualification-to-course relationships.
+- Validate authorized teaching languages.
+- Verify qualification status and validity dates.
+- Preserve source entity and record identifiers.
+- Never infer authorization from delivery history.
+
+**Dependencies:**
+- references/data-model.md
+- references/procedure.md
+- references/output-spec.md
+
+**Activation conditions:**
+1. Qualification entities have been identified.
+2. Trainer-course relationships are verified.
+3. Teaching-language relationships are verified.
+4. Required Dataverse read permissions are confirmed.
+5. Output contract has been validated.
+
+**Guardrails:**
+- Do not execute qualification lookups until activated.
+- Do not invent entity names or relationships.
+- Do not treat previous deliveries as qualifications.
+- Return unavailable when authoritative data
+  cannot be accessed.
+
+
 ## Output
 
 Emit exactly **one** fenced ```json block as the LAST thing in your response — callers parse this block; prose around it is ignored. Include only the sections the mode/fieldset populate; set the others to `null`. `status` is one of `ok` | `ambiguous` | `not_found` | `unavailable`, and the envelope is emitted **even on `not_found` / `unavailable`** so callers can parse a result deterministically.

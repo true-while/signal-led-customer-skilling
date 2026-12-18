@@ -266,6 +266,37 @@ Read-only; returns a `schedule` block alongside `identity`.
 
 The `schedule` block is **self-scoped** and **not cached** (a trainer's bookings/NDTs move) — re-read fresh.
 
+#### Qualification Entity Discovery
+**Purpose:** Identify the authoritative Dataverse relationships between MTT trainers, course qualifications, and authorized teaching languages.
+##### Discovery procedure
+1. Connect to Dataverse environment: esiadmin.
+2. Request Dataverse metadata for entities related to:
+   - Trainer qualifications
+   - Course certifications
+   - Teaching languages
+   - Qualification status and validity
+3. Identify candidate relationships:
+   - Trainer -> Qualification
+   - Qualification -> Course
+   - Qualification -> Language
+4. Verify the actual entity names and lookup fields.
+5. Validate relationships using existing records.
+6. Identify qualification status and expiration dates.
+7. Document confirmed mappings in:
+   references/data-model.md
+8. If metadata or records are inaccessible:
+   - Return status: unavailable
+   - Document the access limitation
+   - Do not infer missing relationships
+
+**Guardrails:**
+- Never infer qualifications from delivery history.
+- Never infer teaching languages from previous classes.
+- Never invent Dataverse entity or field names.
+- Do not treat qualification counts as course lists.
+- Use verified Dataverse relationships only.
+
+
 ### Field projection
 - `fieldset:trainer` (default) → the full `delivery` block above (`support`, `status`, `modality`,
   `primaryLanguage`, `counts`, `booking`, `tpmInstruction`, `skillableClassId`; `liveCheckin` when

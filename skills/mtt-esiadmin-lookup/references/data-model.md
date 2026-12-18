@@ -29,3 +29,34 @@
 
 - **Access-restricted reference tables (HTTP 403).** `esi_labseries` and `esi_course` return **403 on read** for the trainer's connection even though their metadata (schema) is visible. Do **not** treat 403 as fatal: skip that enrichment, fall back to the readable operational tables (`msdyn_incidenttypes` catalog master + `msdyn_workorders`), and tell the user the value needs a read-access grant on those tables from the DynaMight owner. Catalog-level lab status (`esi_labseries`) and the `esi_course` LearnUID→Learn bridge are gated on this — surface them only when readable, otherwise report the field as *unavailable* (not absent/false).
 - **Dataverse-MCP `read_query` select gotcha.** Selecting a lookup's denormalized `…name` string field (e.g. `esi_catalogitemsolutionareaname`) or a picklist/boolean virtual `…name` field (e.g. `esi_catalogitemtypename`, `esi_isattindicatorname`) returns **HTTP 400**. Select the **base** field instead — the lookup `_x_value` (e.g. `_esi_catalogitemsolutionarea_value`) or the raw picklist/boolean (`esi_catalogitemtype`, `esi_isattindicator`) — each returns its label in an `@…FormattedValue`. A `startswith` filter combined with `orderby` can also 400; prefer an `eq` filter or drop the `orderby`.
+
+## MTT Qualifications — Entity Discovery
+
+Objective: Identify the authoritative Dataverse entities linking:
+
+- Trainer (bookableresourceid)
+- Course (catalog item / course code)
+- Teaching language
+- Qualification status
+- Qualification validity dates
+
+Known entities:
+- bookableresources
+- msdyn_incidenttypes
+- bookableresourcebookings
+- msdyn_workorders
+
+Discovery required:
+1. Identify qualification-related tables.
+2. Verify trainer lookup relationships.
+3. Verify course lookup relationships.
+4. Identify teaching-language relationships.
+5. Identify qualification status and validity fields.
+6. Confirm records with the Dynamics data owner.
+
+Rules:
+- Do not infer qualifications from historical deliveries.
+- Do not infer teaching languages from delivery history.
+- Do not treat qualification counts as course lists.
+- Do not invent table names or field mappings.
+- Mark unresolved relationships as NOT VERIFIED.

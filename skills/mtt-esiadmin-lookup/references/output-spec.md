@@ -219,3 +219,35 @@ This bridge is a maintenance map: when a field changes, update both the populati
 - `identity` is `null` only on the explicit-ref + `fieldset:learner` path; otherwise present.
 - `delivery` is `null` for `mode:identity`. `candidates` is an array only when `status:ambiguous`.
 - Every v2 field is **best-effort** — omit it (or set `null`) when the source field is null; never fabricate.
+
+
+
+## Qualification Lookup — Output Contract
+**Purpose:** Define the future JSON response for verified MTT course qualifications and teaching languages.
+### Proposed JSON structure
+{
+  "trainer": {
+    "bookableresourceid": null
+  },
+  "qualifications": [],
+  "teachingLanguages": [],
+  "evidence": {
+    "sourceEnvironment": "esiadmin",
+    "qualificationEntity": null,
+    "languageEntity": null,
+    "verified": false
+  },
+  "diagnostics": {
+    "message": "Qualification relationships not verified."
+  }
+}
+### Validation rules
+- Return qualifications only from verified Dataverse records.
+- Return teaching languages only from verified sources.
+- Never infer qualifications from previous deliveries.
+- Never infer teaching languages from class history.
+- An empty qualifications array does not mean   the trainer has no qualifications.
+- If the source is inaccessible, return unavailable.
+- If relationships are not verified, return unverified.
+### Implementation note
+This is a proposed future output contract. Do not activate it until the Dataverse entities and relationships have been validated.
