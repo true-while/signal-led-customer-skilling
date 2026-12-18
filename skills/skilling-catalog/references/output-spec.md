@@ -22,7 +22,11 @@ show an empty field or guess one). Field order:
    when present.
 5. **Official duration** — a readable length converted from minutes (e.g. "1 hr", "3 days"), from
    `esi_standardduration` (preferred) or `msdyn_estimatedduration`. If the two disagree, show both
-   and flag the mismatch for owner validation. **Never show or imply a PDc figure here.**
+   and flag the mismatch for owner validation. If returned catalog text specifies a count and
+   duration such as `2 - 3.5 hour sessions`, also quote it and report two days of 3.5 hours each
+   (seven hours total). Flag unclear or conflicting numeric-field meaning rather than assuming it is
+   per session or total; do not infer a day count from a numeric total or an explicit duration range.
+   **Never show or imply a PDc figure here.**
 6. **Capacity by modality** — only the populated fields among VILT / BILT / HILT / BLXP maximum
    capacity; omit a modality entirely if its field is null.
 7. **Delivery types supported** — the FormattedValue label(s) from `esi_deliverytypessupported`.

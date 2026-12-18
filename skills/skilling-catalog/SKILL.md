@@ -73,6 +73,10 @@ trainer-scoped or session-scoped, so this skill never calls `mtt-esiadmin-lookup
 - **Official duration** (`esi_standardduration` / `msdyn_estimatedduration`, in minutes) — convert to
   a readable length (e.g. "1 hr", "3 days"). **Never convert it into PDc** — that is a separate
   planning estimate owned by the calling workflow, not this skill.
+  When returned catalog text explicitly says e.g. `2 - 3.5 hour sessions`, report the original wording
+  and interpret it as two days of 3.5 hours each, seven hours total. Do not infer this pattern from a
+  numeric total alone or confuse an explicit duration range with a session count; flag ambiguous or
+  conflicting duration evidence for catalog-owner validation.
 - **Capacity by modality** — `esi_viltmaximumcapacity` / `esi_biltmaximumcapacity` /
   `esi_hiltmaximumcapacity` / `esi_blxpmaximumcapacity` (VILT/BILT/HILT/BLXP seat maximums).
 - **Retired** — `esi_retirementdate` set, or `statecode`/`statuscode` off Active. Report plainly;

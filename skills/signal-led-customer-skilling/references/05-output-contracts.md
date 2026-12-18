@@ -81,6 +81,7 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 **Trainer availability and continuity (internal only).** Render after the runbook table when delivery days are proposed:
 
 - Bench searched: all AMS MTTs under Erin Jacobsen, resolved from the org chart at {read_at}; {count} trainers; teaching zone {zone}; proposed days {dates}.
+- For GCC, GCC High or DoD: Gauthier Choquet team membership evidence and read time, preference applied, and any classes requiring wider-bench coverage; if membership or environment is unknown, record the pending gate.
 - Delivery language: target {language} ({basis: customer requested, inferred from the customer's inputs or English default}); fallback {English or none}; classes on fallback {list or none}.
 - Proposed trainers (reference 04 selection order, never assumed from the requester): primary {trainer A} ({reason: for example language and course qualified, qualified preferred for all items and clear on all days}); second {trainer B, only if the primary cannot cover every class} (classes covered {list}); backups {backup 1} and {backup 2, if any} (classes covered {list}). One trainer per delivery day by default. Classes with no free and qualified trainer: {list or none}.
 - Reserve: the wider AMS bench, listed by classification only as needed.
@@ -91,7 +92,7 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 
 Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read, with the read time. Never list an unqualified or unchecked trainer as primary, second or backup.
 
-Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses.
+Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses. For a catalog-evidenced multi-session pattern, record the original wording, number of delivery days, hours per session and total instructional hours as reference 04 describes; keep it one course offering.
 
 Preserve separate detail for prep/travel, content permission, registration minimum and class cap, business-calendar checkpoints, approval scope and the actual completion anchor. Include hold owner/expiry or confirmation ID only when fresh authorized existing evidence permits it. Personnel data stays in the restricted internal record and is minimized.
 
@@ -103,7 +104,7 @@ Preserve separate detail for prep/travel, content permission, registration minim
 | **{month} subtotal** | | {days} | | {Est. PDc} | | | | | | |
 | **Grand total (estimate)** | | {days} | | {Est. PDc} | | | | | | |
 
-Apply the reference 04 estimating rule: 1 PDc per trainer delivery day, virtual prep per line except for one shared prep PDc per trainer and confirmed multi-suffix course family, and 2 travel PDc per in-person delivery. Record the trainer, base course, grouped class IDs and the single prep allocation; link other class rows to it without double-counting. Place prep in its evidenced month and budget envelope, or mark allocation pending; do not infer cross-envelope sharing. If prep was added to an in-person line, note that the user confirmed it. Keep each budget month separate with its own subtotal; the grand total is a planning sum, not fungible or transferable monthly credit. Reconcile every source category and show exclusions. Every value is an estimate; a hypothetical estimate is not a commitment or system total.
+Apply the reference 04 estimating rule: 1 PDc per trainer delivery day, plus 1 plan-preparation day / 1 PDc per assigned trainer for the entire plan, and 2 travel PDc per in-person delivery. Show plan prep in every internal skilling plan, even when delivery dates are not proposed. List each assigned trainer and count prep once, not once per class; if the trainer count is unknown, show the per-trainer estimate and mark the total pending. Place prep in its evidenced month and budget envelope, or mark allocation pending; do not infer credit transfers. Include this exact sentence adjacent to the estimate in its description: "this is an estimate and the final prep duration with PDC will be confirmed with MTTM". Keep each budget month separate with its own subtotal; the grand total is a planning sum, not fungible or transferable monthly credit. Reconcile every source category and show exclusions. Every value is an estimate; a hypothetical estimate is not a commitment or system total.
 
 ## Template D: Customer-view draft
 
@@ -114,7 +115,7 @@ Generate this as a separate allowlisted view, not as a redacted copy of an inter
 3. **People and readiness:** {customer role groups, prerequisites, access and customer commitments}.
 4. **Learning and application:** {permitted themes, customer-owned practice, task/workflow assessment, expected outputs and support boundaries; a small prerequisite only when justified}.
 5. **Milestones:** {proposed dates or verified external confirmation, named local time zone, readiness and decision checkpoints}.
-   **Proposed delivery days and capacity:** frame each day as a proposed day set aside for the customer, not a booking. For each day, state the number of classes, the official class length from the catalog and the maximum seats per class (for example "2 classes, 1 hr each, up to 200 seats"), then a daily capacity line (for example "200 seats per class, each run twice, so up to 400 people per day"). Scale-out waves also show class length and seat limits. Use only catalog-evidenced lengths and seat limits; otherwise write "class length and seat limit to be confirmed".
+   **Proposed delivery days and capacity:** frame each day as a proposed day set aside for the customer, not a booking. For each day, state the number of classes, the official class length from the catalog and the maximum seats per class (for example "2 classes, 1 hr each, up to 200 seats"), then a daily capacity line (for example "200 seats per class, each run twice, so up to 400 people per day"). For a multi-day offering, show the per-session length on each day and do not count the same cohort as new learners on every day. Scale-out waves also show class length and seat limits. Use only catalog-evidenced lengths and seat limits; otherwise write "class length and seat limit to be confirmed".
    **Please confirm by {stated date}:** which classes to keep, expected seats per class, program contact, champions lead, licenses, dates to avoid, and the delivery language (the proposed language, or English if the customer did not ask for another language, with the English fallback stated when a language-qualified trainer cannot cover every session).
 6. **Participation:** {individual-registration process or future confirmation, practice time and accessibility support}.
 7. **Success measures:** {approved cohort-level measures, baseline and completion-relative reviews}.
@@ -174,7 +175,7 @@ Append this block to every result that proposes delivery sessions, as the last s
 | Tenant environment and delivery method | Sector gates table |
 | Session start times | Distinct session start times with time zone |
 | Internal SWR deadline | Internal SWR deadline with lead time and risk, from the lead-time gate |
-| PDc calculation | Monthly PDc ledger totals by month, built-from split, MTT count, moderator status |
+| PDc calculation | Monthly PDc ledger totals by month, built-from split, 1 plan-preparation day / 1 PDc per assigned trainer, MTT count, moderator status, and the exact MTTM confirmation sentence from Template C |
 | Feature availability and fallbacks | Sector or environment gates |
 | Format and curation | Delivery format, curation, lab availability and exclusions from the package design and catalog notes |
 | Staffing and policy readiness | Primary, second (if any) and backup trainers with the classes each covers, from the reference 04 selection, qualification status, registration limits, open gates and owners |

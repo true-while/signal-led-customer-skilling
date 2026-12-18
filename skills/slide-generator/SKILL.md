@@ -25,6 +25,8 @@ The default and only automatic output is the PowerPoint deck built from `templat
 
 Read the **Slide input block** (Template G) of the draft skilling plan that `signal-led-customer-skilling` produced, supplied inline or as a saved Markdown file. Use that block as the single source of truth: map its items to the template's placeholders and table columns by meaning (the block uses descriptive labels, not placeholder names), and take every value, training schedule row and delivery row from it. Do not re-derive values from other sections or from the examples below. If the block is missing, read the same facts from the draft's customer schedule, runbook and rota, monthly PDc ledger, gate tables and customer-view draft, and say so in the speaker notes. If a placeholder has no value in the draft, fill it with **TBD** or **Pending confirmation**, never an example value. After filling the template, recount the sessions, dates, seats and PDc total against the source and fix any difference before returning the file.
 
+When the input includes a plan-preparation estimate and its MTTM confirmation sentence, show the estimate and the sentence together in the internal slide description, never on a customer-facing slide. Preserve the wording exactly: "this is an estimate and the final prep duration with PDC will be confirmed with MTTM". If it cannot fit legibly, use an **INTERNAL ONLY** continuation slide instead of omitting it or moving it only to speaker notes.
+
 ## Populate the customer skilling PowerPoint template
 
 The input (training plan details and customer-specific information for the customer context, such as department, delivery preferences, and time zone) must be provided for all placeholders listed below. Missing or incomplete input may result in an inaccurate or incomplete training plan.
@@ -83,7 +85,7 @@ Every placeholder sits in a fixed-size box with no auto-fit, so text that is too
 | Delivery table cells | When 14, Catalog item 30 (two IDs may wrap to 2 lines), Topic 15, Length / seats 15, Trainer 15, Est. PDc 10 | 1.5 in columns, 12 pt |
 
 How to apply the limits:
-- Shorten by rewording. Use the shortest accurate customer wording, for example "Chat, Notebooks, Outlook" instead of a full session title, and "12 PDc: 6 delivery + 6 prep; 3 MTTs" instead of a full calculation.
+- Shorten by rewording. Use the shortest accurate customer wording, for example "Chat, Notebooks, Outlook" instead of a full session title, and "9 PDc: 6 delivery + 3 prep; 3 MTTs" instead of a full calculation.
 - Move the detail that does not fit to the speaker notes (PDc arithmetic, date ranges and risks, source and validation dates) and keep the on-slide text a summary. Never drop a gate, an open approval or a required warning to save space.
 - Do not shrink fonts, widen boxes or move shapes to make long text fit. Use the table formatting and continuation rule above for schedule tables.
 - If a value must stay long (for example a customer name), abbreviate it consistently on the slide and give the full name in the speaker notes.
@@ -126,6 +128,8 @@ The template still contains sentences that are not placeholders. Rewrite each on
 ### Populate Training schedule
 
 Populate one table row per proposed session or offering, sorted chronologically.
+
+For a multi-day offering, use one row per delivery day with that day's session length; retain the distinction between session count and course-offering count, and do not count the same cohort again as unique learners on each day. Copy the per-session durations from the input, not the offering's total instructional hours.
 
 | Column | Expected value | Example values |
 |---|---|---|
