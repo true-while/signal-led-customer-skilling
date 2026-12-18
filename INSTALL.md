@@ -14,7 +14,8 @@ Ambiguous or conflicting duration evidence requires confirmation.
 The internal advisory draft is Markdown by default, or another draft format when requested and
 available. Ask for a separate customer-safe draft when needed. When proposed delivery sessions are
 included, the skill also invokes the slide generator: the default is PowerPoint; explicitly request
-HTML instead if you need it. The PowerPoint may use continuation slides when tables do not fit.
+HTML instead if you need it. The deck always has two slides and shows at most 10 of the most important
+proposed sessions; any other candidate classes are listed in the internal plan, not added as extra slides.
 Deck generation can be blocked by unavailable tools or missing access.
 
 Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not

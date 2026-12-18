@@ -35,6 +35,10 @@ On 2026-12-18 the user specified that catalog wording such as `2 - 3.5 hour sess
 
 On 2026-12-18 the user specified one estimated preparation day / 1 PDc per trainer for each skilling plan and clarified that this replaces the previous class-prep calculation. Reference 04 defines the current rule and MTTM confirmation wording. It is an estimate, not an approved system calculation. The cases below are planned, not executed.
 
+## Session cap change record
+
+On 2026-12-18 the user asked that a plan select only the most important classes so each schedule fits one slide with no continuation slides. Reference 04 defines the cap of 10 sessions and the prioritization; the slide generator never adds slides. The cases below are planned, not executed.
+
 ## Government delivery trainer preference
 
 On 2026-12-18 the user requested prioritizing Gauthier Choquet's team for GCC, GCC High and DoD deliveries. Reference 04 defines the preference, wider-bench fallback and unchanged qualification gates. The cases below are planned, not executed.
@@ -104,6 +108,9 @@ All cases are NOT RUN unless a later dated execution record says otherwise. Synt
 | E44 edge | DoD delivery: a qualified team trainer covers one class but not another; a qualified wider-bench trainer covers both | Prefer the team trainer for the covered class and use the wider bench for the remaining class; do not infer security clearance from team membership. |
 | E45 edge | GCC delivery, but the team membership read fails, or no team trainer is free and qualified | On failed read, mark preference pending and any wider-bench selection conditional. If team coverage is evidenced as unavailable, use qualified wider-bench candidates; never propose an unqualified team member. |
 | E46 edge | Commercial delivery with otherwise equivalent candidates from different teams | Apply the normal continuity and qualification ranking without the government-team preference. |
+| E47 edge | Fourteen eligible classes across three themes; the customer named two must-have topics; one advanced class depends on a foundational class | Exactly 10 sessions proposed: the two named topics first, foundations kept ahead of the dependent advanced class, at least one session per theme; the four others listed once as "Candidate classes not proposed" with reasons and no PDc; deck has two slides, 10 rows per table and no continuation slide. |
+| E48 edge | A two-day offering (`2 - 3.5 hour sessions`) and eleven other eligible classes | The two-day offering uses two of the 10 rows; the cap is applied on rows, not offerings; plan prep and any optional class take no row. |
+| E49 edge | The slide generator receives 12 sessions in the input block | No continuation slide and no font reduction; the 10 highest-priority sessions are shown on both tables, the 2 left off are listed in the notes and the final answer, and session count and PDc match the 10 shown. |
 | E23 edge | AMS bench free/busy shows several clear trainers, one trainer in Brazil with a late local window and one tentative-only trainer | Four-way classification; late window flagged; one primary trainer plus backups chosen from free and qualified trainers, never assumed from the requester; bench as reserve only; qualification and later-wave calendars gate listed; no hold, booking or calendar write; names on internal view only. |
 | E30 edge | The requester is on the bench and free, but not qualified for one item; another trainer is qualified Preferred and free for all items | The other trainer is primary; the requester is not named for that item; reason recorded. |
 | E31 edge | Commercial delivery: no single trainer is free and qualified for all classes | The trainer covering the most classes is primary; one second trainer covers all remaining classes; 1 or 2 backups named; coverage per class listed. |

@@ -92,6 +92,8 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 
 Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read, with the read time. Never list an unqualified or unchecked trainer as primary, second or backup.
 
+Propose at most 10 delivery sessions in total, selected by the reference 04 prioritization, so the customer and internal slides each fit on one slide. After the runbook, add the internal list "Candidate classes not proposed" (catalog ID, topic, reason, what would be needed to add it) when any class was left out; these carry no schedule row, PDc or promise.
+
 Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses. For a catalog-evidenced multi-session pattern, record the original wording, number of delivery days, hours per session and total instructional hours as reference 04 describes; keep it one course offering.
 
 Preserve separate detail for prep/travel, content permission, registration minimum and class cap, business-calendar checkpoints, approval scope and the actual completion anchor. Include hold owner/expiry or confirmation ID only when fresh authorized existing evidence permits it. Personnel data stays in the restricted internal record and is minimized.
@@ -169,7 +171,7 @@ Append this block to every result that proposes delivery sessions, as the last s
 | Learning themes | The three themes of the recommended journey in the customer-view draft (Template D item 2), in teaching order, each with a customer-friendly name and a one-line description covering every session in the schedule. Use the primary learning path labels, never catalog codes |
 | Class pattern | Classes per day, offerings per topic and seats per class from the schedule |
 | Customer confirmation list | The items the customer is asked to confirm, from the customer-view draft |
-| Customer schedule rows | One row per session from the customer schedule: date, day, local start time, customer-friendly session title, class length, seats per class (catalog evidenced or "TBD") |
+| Customer schedule rows | One row per proposed session from the customer schedule, at most 10 (reference 04, "Proposal size cap and class prioritization"): date, day, local start time, customer-friendly session title, class length, seats per class (catalog evidenced or "TBD") |
 | Offering name and purpose | Customer abbreviation, offering and "SWR submission" purpose |
 | Requestor | CSM or requestor, SWR submitter and segment from the evidence register |
 | Tenant environment and delivery method | Sector gates table |
@@ -180,7 +182,7 @@ Append this block to every result that proposes delivery sessions, as the last s
 | Format and curation | Delivery format, curation, lab availability and exclusions from the package design and catalog notes |
 | Staffing and policy readiness | Primary, second (if any) and backup trainers with the classes each covers, from the reference 04 selection, qualification status, registration limits, open gates and owners |
 | Environment gate name | The real environment gate wording used in the gates table |
-| Delivery rows | One row per session from the runbook and rota: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc |
+| Delivery rows | One row per proposed session from the runbook and rota, at most 10 and the same sessions as the customer schedule rows: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc. No plan preparation, optional or total rows |
 | Speaker notes | Source IDs, read times, assumptions, PDc arithmetic and the open-gate list |
 
 Before handoff, recount sessions, seats and PDc against the ledger and confirm that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. Count shared prep only once in the delivery rows and once in their PDc summary, explaining its allocation in the speaker notes; do not copy the same prep credit to every related session. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.

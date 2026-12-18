@@ -6,7 +6,7 @@ A Microsoft Copilot Cowork plugin for drafting evidence-led customer skilling pl
 
 - Recommends an Activate, Deepen, Protect or Extend route and a feature/app or persona/role learning focus.
 - Identifies readiness, catalog eligibility, trainer availability, language, budget and policy gaps. Available sources and permissions determine what can be verified; missing evidence remains pending.
-- Produces an internal advisory draft in Markdown by default, with a separate customer-safe draft when requested. A plan with proposed delivery sessions also calls the slide generator: PowerPoint is the default.
+- Produces an internal advisory draft in Markdown by default, with a separate customer-safe draft when requested. A plan with proposed delivery sessions also calls the slide generator: PowerPoint is the default. A plan proposes at most 10 sessions, chosen by importance, so each schedule fits one slide with no continuation slides; other candidate classes stay in the internal plan.
 - Interprets catalog wording such as `2 - 3.5 hour sessions` as two delivery days of 3.5 hours each; ambiguous or conflicting duration evidence remains pending.
 - Estimates one preparation day / 1 PDc per assigned trainer for the plan, not per class. Final prep duration and PDc must be confirmed with the MTTM. Estimates are not approved system totals.
 - For GCC, GCC High and DoD, prioritizes qualified, available trainers on Gauthier Choquet's team, using the wider AMS bench when needed. Team membership does not establish access or clearance.
