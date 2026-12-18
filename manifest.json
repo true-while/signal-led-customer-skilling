@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
   "manifestVersion": "1.28",
-  "version": "1.1.42",
+  "version": "2.0.1",
   "id": "3f287312-fe62-4f2d-b0a0-16a625ceffaa",
   "developer": {
     "name": "CSM Support v-team of MTTs",
@@ -14,8 +14,8 @@
     "full": "Signal-led Customer Skilling for Microsoft Copilot Cowork"
   },
   "description": {
-    "short": "Customer signals to an evidence-based, role-based skilling plan.",
-    "full": "Signal-led Customer Skilling helps CSMs, account teams, MTTMs and MTTs turn customer files (Word, PDF, text, PowerPoint, Excel), emails, usage reports and optional Teams meeting recaps into an evidence-based skilling proposal. It runs five stages in one go: collect artifacts, extract signals into a Signals Summary Word document, select an Activate, Deepen, Protect or Convert and Extend path, map each required skill to Microsoft Learn catalog items in a Skills Map Word document, and build a Skilling Paths proposal Word document by audience for MTT review. Debug logging is optional."
+    "short": "Draft evidence-led customer skilling and delivery plans.",
+    "full": "Signal-led Customer Skilling helps CSMs, account teams, MTTMs and MTTs draft evidence-led customer skilling journeys and delivery plans from authorized materials. It identifies learning routes, readiness and delivery gaps, and estimates trainer preparation and PDc. For plans with proposed sessions, it generates draft PowerPoint slides when available; explicitly request HTML instead. Catalog and trainer checks depend on available permissions and evidence. Outputs require human review; the plugin does not book, register, submit or send."
   },
   "icons": {
     "color": "color.png",

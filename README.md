@@ -1,25 +1,37 @@
 # Signal-led Customer Skilling
 
-A plugin for Microsoft Copilot Cowork that helps CSMs, account teams, MTTMs, and MTTs turn customer materials and Teams meeting recaps into an **evidence-based, role-based skilling plan**. It runs five stages in one go, without stopping to ask questions (add "with debug" to your request for a step-by-step debug log):
+A Microsoft Copilot Cowork plugin for drafting evidence-led customer skilling plans. It helps CSMs, account teams, MTTMs and MTTs turn authorized customer materials and scoping notes into a proposed journey, delivery plan and value review.
 
-1. **Collect artifacts** - Word, PDF, text, PowerPoint, Excel files, emails, usage reports, notes, and optional Teams meeting recaps
-2. **Detect signals and summarize** - customer outcome, adoption and usage signals, audiences, readiness, blockers, and missing information in a *Signals Summary* Word document
-3. **Select the path** - Activate, Deepen, Protect, or Convert and Extend (alone or combined), from confirmed signals
-4. **Map required skills** - each required skill is mapped to Microsoft Learn catalog items, with catalog links, in a separate *Skills Map* Word document
-5. **Build the skilling plan** - a *Skilling Paths proposal* Word document with an executive summary, internal MTT review by audience, measurement plan, and 60-to-90-day review
+## What it does
 
-The output is always a proposal for MTT and account-stakeholder validation.
+- Recommends an Activate, Deepen, Protect or Extend route and a feature/app or persona/role learning focus.
+- Identifies readiness, catalog eligibility, trainer availability, language, budget and policy gaps. Available sources and permissions determine what can be verified; missing evidence remains pending.
+- Produces an internal advisory draft in Markdown by default, with a separate customer-safe draft when requested. A plan with proposed delivery sessions also calls the slide generator: PowerPoint is the default.
+- Interprets catalog wording such as `2 - 3.5 hour sessions` as two delivery days of 3.5 hours each; ambiguous or conflicting duration evidence remains pending.
+- Estimates one preparation day / 1 PDc per assigned trainer for the plan, not per class. Final prep duration and PDc must be confirmed with the MTTM. Estimates are not approved system totals.
+- For GCC, GCC High and DoD, prioritizes qualified, available trainers on Gauthier Choquet's team, using the wider AMS bench when needed. Team membership does not establish access or clearance.
+
+The plugin also includes read-only catalog and MTT class lookup skills and an internal HTML delivery-report builder. Outputs are drafts for human review; the plugin does not book, register, submit or send them.
+
+## Try it
+
+Attach authorized customer notes and specify the desired outcome, audience, tenant environment, delivery language, dates, time zone and constraints where known. For example:
+
+```text
+Use Signal-led Customer Skilling to draft a skilling plan from the attached notes.
+Show the proposed sessions, open questions and an internal delivery plan.
+```
+
+For HTML instead of the default PowerPoint deck, explicitly add:
+
+```text
+Generate the skilling plan slides as an HTML file instead of PowerPoint.
+```
+
+The HTML contains a customer-facing page and an internal-only page and notes. Do not share the whole HTML file with customers; review and export only the customer-facing page, subject to your organization's sharing rules.
 
 ## Install
 
-Step-by-step instructions: **https://true-while.github.io/signal-led-customer-skilling/**
+See the [installation and usage guide](INSTALL.md) or the [online guide](https://true-while.github.io/signal-led-customer-skilling/).
 
-Direct download (always the latest version):
-[Signal-led Customer Skilling (.zip)](https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip)
-
-All versions are listed on the [Releases page](https://github.com/true-while/signal-led-customer-skilling/releases).
-
-## Documentation
-
-- [Install guide (GitHub Pages)](https://true-while.github.io/signal-led-customer-skilling/)
-- [INSTALL.md](INSTALL.md)
+[Download the latest plugin ZIP](https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip) or browse [all releases](https://github.com/true-while/signal-led-customer-skilling/releases).

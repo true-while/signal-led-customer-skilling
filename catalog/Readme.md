@@ -3,6 +3,11 @@
 A small web API (FastAPI) that serves the [Microsoft Learn catalog](https://learn.microsoft.com/api/catalog/)
 for keyword search. It is built to run as an Azure Web App (Linux, Web App for Containers).
 
+For plugin installation, current skilling-plan behavior and HTML slide requests, see the
+[plugin README](../README.md) and [installation guide](../INSTALL.md). This public Learn catalog
+service is separate from the ESI catalog used to validate private-delivery PD eligibility; its results
+alone do not prove eligibility.
+
 - **Search by keyword**, with optional filters by **roles** and **levels** (and products and types).
 - **Ranked by popularity** (highest first).
 - **Returns all information**: every result carries the complete, unchanged catalog record.

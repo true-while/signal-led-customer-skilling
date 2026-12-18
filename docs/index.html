@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signal-led Customer Skilling - Install for Cowork</title>
-<meta name="description" content="Install and update the Signal-led Customer Skilling plugin for Microsoft Copilot Cowork.">
+<meta name="description" content="Install and use Signal-led Customer Skilling to draft evidence-led plans and PowerPoint or HTML slides.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -30,7 +30,7 @@
   <section class="hero container">
     <h1>Signal-led Customer Skilling</h1>
     <p class="tagline">
-      Evidence-based, role-based skilling plans from customer files and Teams recaps -
+      Evidence-led skilling and delivery plans from authorized customer materials -
       a plugin for Microsoft Copilot Cowork.
     </p>
     <div class="cta">
@@ -45,37 +45,40 @@
   <section id="overview" class="container">
     <h2>Overview</h2>
     <p>
-      Point Signal-led Customer Skilling at a customer's materials - <code>.docx</code>, <code>.pdf</code>,
-      <code>.txt</code>, <code>.pptx</code>, <code>.xlsx</code>/<code>.xls</code> files, plus emails,
-      usage reports, and notes - and optionally your Teams meeting recaps. It runs five stages in
-      one go and does not stop to ask you questions:
+      Provide authorized customer materials and scoping notes to draft a skilling journey and
+      delivery plan. Results depend on available tools, permissions and current evidence.
     </p>
     <ol>
       <li><strong>Collect artifacts</strong> - reads the files and recaps.</li>
       <li>
-        <strong>Detect signals and summarize</strong> - customer outcome, adoption and usage signals,
-        audiences, readiness, non-skilling blockers, and missing information, each with source and
-        confidence (Confirmed, Probable, Unconfirmed), in a <em>Signals Summary</em> Word document.
+        <strong>Assess the need</strong> - review outcomes, audiences, readiness and available evidence;
+        identify missing or conflicting information.
       </li>
       <li>
-        <strong>Select the path</strong> - Activate, Deepen, Protect, or Convert and Extend (alone or
-        combined) from confirmed signals.
+        <strong>Select the path</strong> - recommend Activate, Deepen, Protect or Extend and prioritize
+        feature/app or persona/role learning based on the evidence.
       </li>
       <li>
-        <strong>Map required skills</strong> - each required skill is mapped to Microsoft Learn
-        modules and learning paths from a catalog bundled with the plugin, with the catalog links, in
-        a separate <em>Skills Map</em> Word document.
+        <strong>Assess delivery</strong> - check catalog eligibility, trainer availability, language,
+        budget and policy where evidence is available. Unverified items remain pending.
       </li>
       <li>
-        <strong>Build the skilling plan</strong> - a <em>Skilling Paths proposal</em> Word document
-        with an executive summary and an internal MTT review by audience, measurement plan, and a
-        60-to-90-day review.
+        <strong>Draft the plan</strong> - an internal advisory draft in Markdown by default, with a
+        separate customer-safe draft on request. Plans with proposed sessions also call the slide
+        generator: PowerPoint is the default; HTML is available by explicit request.
       </li>
     </ol>
     <p class="note">
-      Anything missing is listed as missing information or an assumption instead of being asked
-      about. Debug logging is off by default - add "with debug" to your request to turn it on. The result is always a proposal for MTT and account-stakeholder validation, never an
-      approved plan.
+      The plan estimates one preparation day / 1 PDc per assigned trainer, not per class. Final
+      prep duration and PDc require MTTM confirmation. For GCC, GCC High and DoD, qualified,
+      available trainers on Gauthier Choquet's team are prioritized, with the wider AMS bench as
+      fallback. Team membership does not establish access or clearance. Results are drafts for human
+      review; the plugin does not book, register, submit or send.
+    </p>
+    <p>
+      Catalog wording such as <code>2 - 3.5 hour sessions</code> means two delivery days of
+      3.5 hours each. Conflicting or ambiguous durations remain pending. PowerPoint schedules may
+      use continuation slides when needed for readability.
     </p>
     <figure>
       <img src="assets/screenshots/plugins-list.png" alt="Cowork installed plugins list showing Signal-led Customer Skilling">
@@ -88,8 +91,7 @@
     <ol class="steps">
       <li>
         Download the latest release ZIP from
-        <a href="https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip">GitHub Releases</a>,
-        This produces <code>dist/signal-led-customer-skilling.zip</code>.
+        <a href="https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip">GitHub Releases</a>.
       </li>
       <li>Open <strong>Cowork &gt; Customize &gt; Plugins &gt; Add plugin</strong>.</li>
       <li>
@@ -115,15 +117,42 @@
   </section>
 
   <section id="verify" class="container">
-    <h2>Verify</h2>
-    <p>Start a new Cowork conversation and try the prompt below:</p>
+    <h2>Test the plugin</h2>
+    <ol class="steps">
+      <li>After installation, start a new Cowork conversation and attach authorized customer notes.</li>
+      <li>Provide the desired outcome, audience, tenant environment, delivery language, dates, time zone and constraints where known. Copy and send this prompt:</li>
+    </ol>
     <div class="code-block">
-      <pre><code>/signal-led-customer-skilling analyze customer signals and recommended skilling plan for company CONTOSO.COM</code></pre>
+      <pre><code>Use Signal-led Customer Skilling to draft a skilling plan from the attached notes.
+Show the proposed sessions, open questions and an internal delivery plan.
+Create a separate customer-safe draft.</code></pre>
       <button class="copy-btn" type="button">Copy</button>
     </div>
+    <p>Then add one of the format requests below. Review the resulting draft, sources and open gates. If slides cannot be generated, the response should explain why.</p>
+    <h3>Choose a slide format</h3>
+    <p>PowerPoint is the default when the plan includes proposed sessions. To request it explicitly, add:</p>
+    <div class="code-block">
+      <pre><code>Generate the skilling plan slides as a PowerPoint file.</code></pre>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <p>To request HTML instead of PowerPoint, add:</p>
+    <div class="code-block">
+      <pre><code>Generate the skilling plan slides as an HTML file instead of PowerPoint.</code></pre>
+      <button class="copy-btn" type="button">Copy</button>
+    </div>
+    <p class="note">
+      The HTML contains a customer-facing page and an internal-only page and notes. Do not send the
+      whole HTML file to customers. Review and export only the customer-facing page, subject to your
+      organization's sharing rules.
+    </p>
+    <h3>Example material</h3>
+    <p>
+      <a href="assets/demo-comunication-bank.pdf">View the example output: communication bank (PDF)</a>.
+      This example is <strong>AI-generated and is not a real conversation</strong>.
+    </p>
     <figure>
       <img src="assets/screenshots/combined-summ.png" alt="Signal-led Customer Skilling reply in chat">
-      <figcaption>Expected result: a short message per stage and links to three Word documents (Signals Summary, Skills Map, Skilling Paths proposal).</figcaption>
+      <figcaption>Illustrative example of a response in Cowork; actual output depends on the request and available evidence.</figcaption>
     </figure>
   </section>
 
@@ -168,9 +197,9 @@
         is inside and relies on the repository folder layout, so keep it where it is.
       </li>
       <li>
-        Edit the Markdown files under <code>skills/signal-led-customer-skilling/</code>
-        (<code>SKILL.md</code> and <code>references/</code>). Keep the <code>---</code> header block at the top of
-        <code>SKILL.md</code> intact.
+        Edit the relevant Markdown files under <code>skills/</code>, such as
+        <code>signal-led-customer-skilling/</code> or <code>slide-generator/</code>. Keep the
+        <code>---</code> header block at the top of each <code>SKILL.md</code> intact.
       </li>
       <li>
         Open the <code>scripts</code> folder in File Explorer, click the address bar, type <code>powershell</code>,
@@ -191,8 +220,8 @@
     <p class="note">
       Repeat after each change. To go back to the published version, remove your test plugin and install the
       <a href="https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip">latest release</a>.
-      The test ZIP leaves out the Microsoft Learn catalog snapshot; the skill uses the live catalog service first
-      and the snapshot only as an offline fallback.
+      The packaging script does not download the Microsoft Learn catalog snapshot; it includes one only if
+      already present in the skill folder. Private-delivery eligibility requires separate current ESI catalog evidence.
     </p>
   </section>
 </main>

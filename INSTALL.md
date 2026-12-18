@@ -1,21 +1,29 @@
 # Installing 'Signal-led Customer Skilling' in Cowork
 
-**Signal-led Customer Skilling** helps CSMs, account teams, MTTMs, and MTTs turn customer materials - Word, PDF, text,
-PowerPoint, and Excel files, emails, usage reports, notes, and (if you ask) Teams meeting recaps -
-into an evidence-based, role-based skilling plan. No technical setup is needed - just download the
-plugin and add it in Cowork.
+**Signal-led Customer Skilling** helps CSMs, account teams, MTTMs and MTTs use authorized customer
+materials and scoping notes to draft an evidence-led skilling journey and delivery plan.
 
-It runs five stages in one go and does not stop to ask you questions:
+The skill recommends an Activate, Deepen, Protect or Extend route and a feature/app or persona/role
+learning focus. It identifies readiness, catalog eligibility, trainer availability, language, budget
+and policy gaps. Checks depend on available tools, permissions and current evidence; missing or
+conflicting information stays pending. It may ask for missing details.
 
-1. **Collect artifacts** - reads your files and optional Teams meeting recaps.
-2. **Detect signals and summarize** - extracts the customer outcome, adoption and usage signals, audiences, readiness, non-skilling blockers, and missing information into a *Signals Summary* Word document. Every signal records its source, date, and confidence (Confirmed, Probable, or Unconfirmed).
-3. **Select the path** - recommends Activate, Deepen, Protect, or Convert and Extend (alone or combined) from confirmed signals.
-4. **Map required skills** - maps every required training skill to Microsoft Learn modules and learning paths from a catalog bundled with the plugin (a snapshot refreshed with each release). The result is a separate *Skills Map* Word document with the catalog links.
-5. **Build the skilling plan** - gives you a *Skilling Paths proposal* Word document: an executive summary and a full internal MTT review by audience, with a measurement plan and a 60-to-90-day review.
+For example, catalog wording `2 - 3.5 hour sessions` means two delivery days of 3.5 hours each.
+Ambiguous or conflicting duration evidence requires confirmation.
 
-Anything missing is listed as missing information or an assumption in the documents instead of being asked about. Debug logging is off by default; add "with debug" to your request to get a debug block with each stage's message and a debug log at the end of each document.
+The internal advisory draft is Markdown by default, or another draft format when requested and
+available. Ask for a separate customer-safe draft when needed. When proposed delivery sessions are
+included, the skill also invokes the slide generator: the default is PowerPoint; explicitly request
+HTML instead if you need it. The PowerPoint may use continuation slides when tables do not fit.
+Deck generation can be blocked by unavailable tools or missing access.
 
-The result is always a **proposal** for MTT and account-stakeholder validation - never an approved plan.
+Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not
+per class. The final prep duration and PDc must be confirmed with the MTTM; estimates are not approved
+system totals. For GCC, GCC High and DoD, the skill prioritizes qualified, available trainers on
+Gauthier Choquet's team, with the wider AMS bench as fallback. Team membership does not establish
+government-cloud access or clearance.
+
+Results are **draft proposals** for human validation. The skills do not book, register, submit or send.
 
 ## 1. Download
 
@@ -46,22 +54,34 @@ Keep the downloaded `signal-led-customer-skilling.zip` file intact - don't unzip
 
 ## 3. Try it out
 
-Start a new Cowork conversation and paste in the prompt below (attach the customer materials first -
-files in Word, PDF, text, PowerPoint, or Excel format, plus anything else you have, such as email
-threads, usage reports, and renewal notes):
+Start a new Cowork conversation. Attach authorized customer materials and scoping notes, and include
+the desired outcome, audience, tenant environment, delivery language, dates, time zone and constraints
+where known. For example:
 
 ```text
-Use Signal-led Customer Skilling to analyze this customer's materials, extract signals and readiness, and
-recommend a skilling path: <attach/select the customer files>.
-Include my Teams meeting recaps for <customer> from the last 2 weeks.
+Use Signal-led Customer Skilling to draft a skilling plan from the attached notes.
+Show the proposed sessions, open questions and an internal delivery plan.
+Create a separate customer-safe draft.
 ```
 
-Signal-led Customer Skilling runs all five stages without stopping to ask questions. Each stage posts a short message
-(2-3 sentences). You get three Word documents: the Signals Summary (Stage 2), the Skills Map (Stage 4,
-required skills mapped to Microsoft Learn catalog items with links), and the Skilling Paths proposal
-(Stage 5). Add "with debug" to the prompt if you also want a debug block and a debug log. If the customer outcome is
-missing, or the main blocker is not a skilling gap, it still finishes and states clearly what is
-missing instead of forcing a recommendation.
+Review the draft, its open gates and sources. Where the required outcome or audience is missing, the
+skill may return an intake gap list rather than a definitive recommendation. With proposed sessions,
+expect a draft PowerPoint deck or an explicit reason it could not be generated.
+
+### Request HTML slides
+
+To generate HTML **instead of PowerPoint**, include this in the request:
+
+```text
+Generate the skilling plan slides as an HTML file instead of PowerPoint.
+```
+
+The HTML includes a customer-facing page and an internal-only page and notes. Do not send the whole
+HTML file to the customer, even if notes are hidden when printed. Review and export only the
+customer-facing page, subject to your organization's sharing rules.
+
+For a separate internal MTT class report, request an HTML delivery summary with the relevant delivery
+ID. It is not the same as the skilling-plan HTML slides and is not for learners.
 
 ## Updating to a newer version
 
@@ -82,8 +102,9 @@ you'd rather see it done than read it.
 1. **Get the files.** Download the
    [repository as a ZIP](https://github.com/true-while/signal-led-customer-skilling/archive/refs/heads/main.zip)
    and unzip it (or `git clone` it).
-2. **Edit the content.** Change the Markdown files under `skills/signal-led-customer-skilling/`
-   (`SKILL.md` and the files in `references/`). Keep the `---` header block at the top of `SKILL.md` intact.
+2. **Edit the content.** Change the relevant Markdown files under `skills/`, such as
+   `skills/signal-led-customer-skilling/` or `skills/slide-generator/`. Keep the `---` header block at
+   the top of each `SKILL.md` intact.
 3. **Zip it.** In File Explorer open the `scripts` folder, click the address bar, type `powershell` and press Enter, then run:
 
    ```powershell
@@ -100,8 +121,9 @@ you'd rather see it done than read it.
 Repeat steps 2-6 after each change. To go back to the published version, remove your test plugin and install the
 [latest release](#1-download).
 
-A self-test ZIP does not include the bundled Microsoft Learn catalog snapshot. That is fine for testing: the skill
-looks up the catalog through the live catalog service first and only uses the bundled snapshot as an offline fallback.
+The packaging script does not download the Microsoft Learn catalog snapshot; it includes one only if it
+already exists in the skill folder. Private-delivery eligibility still requires separate current ESI
+catalog evidence, regardless of whether a public Learn snapshot is present.
 
 ---
 
@@ -109,7 +131,7 @@ looks up the catalog through the live catalog service first and only uses the bu
 
 To ship a change to this plugin:
 
-1. Make your changes under `skills/signal-led-customer-skilling/`.
+1. Make changes to the relevant files under `skills/` and update user documentation as needed.
 2. Push to `main`. Every push triggers the release workflow
    ([.github/workflows/release.yml](.github/workflows/release.yml)), which automatically
    increments the patch version (e.g. `1.1.3` -> `1.1.4`), updates `version` in `manifest.json` and
