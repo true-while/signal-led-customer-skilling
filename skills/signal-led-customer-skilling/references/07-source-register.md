@@ -63,6 +63,8 @@ https://msit.powerbi.com/groups/me/reports/5b42a6b6-e7ef-4686-876d-96df4f991dc8/
 
 https://esiadmin.crm.dynamics.com/main.aspx?appid=722b5c82-0825-40db-b769-3603d146879f&pagetype=entitylist&etn=bookableresourcecharacteristic&viewid=7e7fe0be-277f-4f14-9484-261412680ab4&viewType=1039
 
+**S-QUALTIERS:** User-supplied selection rule on 2026-12-20: prefer one main trainer for the whole plan; when that trainer lacks a required qualification, select a second main trainer so the two cover every required class. Qualified Preferred has the highest selection priority, and Qualified Validate with Trainer is possible with low priority. Reference 04 defines the rating order, the Validate gate and the ordering between Ready and Validate; the exact rating labels and their meaning need MTTM confirmation. This rule does not establish qualification, availability, access or approval.
+
 **S-PDCRULE:** Historical PDc estimating rule supplied and approved by the skill owner, Gauthier Choquet, on November 11, 2026: 1 PDc per trainer delivery day, plus 1 prep PDc per virtual delivery line, plus 2 travel PDc per in-person delivery, with worked examples of 5 PDc for a 3-day in-person CIE immersion and 4 PDc for a 2-day on-site immersion. Its prep component is superseded by S-PLANPREP; it is not an approved system calculation.
 
 **S-PDCSUFFIX:** Historical user-supplied update on 2026-12-17: classes with different suffixes of the same course require one prep day per trainer, not per class. Superseded by S-PLANPREP; it is not evidence of an approved system calculation or organizational policy approval.

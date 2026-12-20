@@ -9,6 +9,7 @@ A Microsoft Copilot Cowork plugin for drafting evidence-led customer skilling pl
 - Produces an internal advisory draft in Markdown by default, with a separate customer-safe draft when requested. A plan with proposed delivery sessions also calls the slide generator: PowerPoint is the default. A plan proposes at most 10 sessions, chosen by importance, so each schedule fits one slide with no continuation slides; other candidate classes stay in the internal plan.
 - Interprets catalog wording such as `2 - 3.5 hour sessions` as two delivery days of 3.5 hours each; ambiguous or conflicting duration evidence remains pending.
 - Estimates one preparation day / 1 PDc per assigned trainer for the plan, not per class. Final prep duration and PDc must be confirmed with the MTTM. Estimates are not approved system totals.
+- Prefers one main trainer for the plan and adds a second main trainer when the first lacks a required qualification, so together they cover every class. Qualified Preferred has the highest priority, then Qualified Ready; Qualified Validate with Trainer is a low-priority option that needs a validation gate.
 - For GCC, GCC High and DoD, prioritizes qualified, available trainers on Gauthier Choquet's team, using the wider AMS bench when needed. Team membership does not establish access or clearance.
 
 The plugin also includes read-only catalog and MTT class lookup skills and an internal HTML delivery-report builder. Outputs are drafts for human review; the plugin does not book, register, submit or send them.

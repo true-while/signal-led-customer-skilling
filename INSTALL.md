@@ -20,7 +20,10 @@ Deck generation can be blocked by unavailable tools or missing access.
 
 Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not
 per class. The final prep duration and PDc must be confirmed with the MTTM; estimates are not approved
-system totals. For GCC, GCC High and DoD, the skill prioritizes qualified, available trainers on
+system totals. The skill prefers one main trainer for the plan and adds a second main trainer when the
+first lacks a required qualification, so together they cover every class; each main trainer adds one prep
+day. Qualified Preferred has the highest priority, then Qualified Ready; Qualified Validate with Trainer is
+low priority and needs a validation gate. For GCC, GCC High and DoD, the skill prioritizes qualified, available trainers on
 Gauthier Choquet's team, with the wider AMS bench as fallback. Team membership does not establish
 government-cloud access or clearance.
 
