@@ -11,7 +11,7 @@ description: |
   Do NOT use for catalog lookups, trainer capacity reports, MTT delivery reports or Word documents.
   Output is a draft file only; nothing is sent, booked or submitted.
 metadata: {
-  version: "2.0.5"
+  version: "2.0.6"
 }
 ---
 
