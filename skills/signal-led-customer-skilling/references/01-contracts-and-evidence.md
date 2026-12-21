@@ -113,7 +113,7 @@ Apply authority, exact subject, applicability/effective date and scope before re
 - Catalog facts come from the authorized catalog and the authoritative owner for fields it does not contain.
 - Credits, allocations and approvals come from the approved program systems and governing policy owners.
 - Bookings and holds come from Delivery Ops or the authorized operational booking source.
-- Qualifications come from the esiadmin trainer qualification list (Qualified Preferred, Qualified Ready or the low-priority Qualified Validate with Trainer rows, S-QUALIFICATION in reference 07) for the exact content/version, with MTTM as the owner of its meaning.
+- Qualifications come from the esiadmin trainer qualification list (Qualified Preferred, Qualified Ready or the low-priority Qualified Validate with Trainer rows, S-QUALIFICATION in reference 07) for the exact content/version, or for the base course when the item is a scaled `.S` delivery, with MTTM as the owner of its meaning.
 - Business outcomes and permitted use come from the customer sponsor, process, technical, data and policy owners within their authority.
 - Reports support only the measures, filters, populations and periods actually returned. A visual, metadata timestamp and dataset refresh are different evidence.
 - The operating plan is design context and a historical policy summary. It is not live catalog, budget, capacity or approval evidence.
