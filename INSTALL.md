@@ -38,7 +38,7 @@ need to build or unzip anything yourself:
 [**Download Signal-led Customer Skilling**](https://github.com/true-while/signal-led-customer-skilling/releases/latest/download/signal-led-customer-skilling.zip)
 
 <!-- latest-version:start -->
-Latest published version: **v2.0.7** (released 2026-12-21) - [release notes](https://github.com/true-while/signal-led-customer-skilling/releases/tag/v2.0.7)
+Latest published version: **v2.0.8** (released 2026-12-21) - [release notes](https://github.com/true-while/signal-led-customer-skilling/releases/tag/v2.0.8)
 <!-- latest-version:end -->
 
 Keep the downloaded `signal-led-customer-skilling.zip` file intact - don't unzip it or edit its contents.
