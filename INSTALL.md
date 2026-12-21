@@ -21,7 +21,7 @@ Slide generation can be blocked by unavailable tools or missing access, in which
 
 Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not
 per class. The final prep duration and PDc must be confirmed with the MTTM; estimates are not approved
-system totals. The skill prefers one main trainer for the plan and adds a second main trainer when the
+system totals. The plan also includes an internal follow-on learning recommendation: classes are read at L100 (beginner), L200 (intermediate) or L300 (advanced) from Microsoft Learn, and the next levels are offered as a potential upsell, L200 the month after the last delivery month and L300 the month after that. It appears in the internal slide description and notes, is not scheduled or counted in PDc, and stays off the customer slide. The skill prefers one main trainer for the plan and adds a second main trainer when the
 first lacks a required qualification, so together they cover every class; each main trainer adds one prep
 day. Qualified Preferred has the highest priority, then Qualified Ready; Qualified Validate with Trainer is
 low priority and needs a validation gate. For GCC, GCC High and DoD, the skill prioritizes qualified, available trainers on

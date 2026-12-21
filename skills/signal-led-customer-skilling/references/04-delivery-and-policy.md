@@ -181,6 +181,27 @@ If the user names specific classes, schedule them first.
 
 **Not proposed.** Ineligible or retired classes are not scheduled. List them once in the internal result as "Classes not proposed (internal only)" with catalog ID, topic, the reason and what would be needed to add them. They carry no schedule row or PDc and are not promised. The customer view shows only the scheduled waves.
 
+## Follow-on learning recommendation (level-based upsell)
+
+Every plan includes a recommendation to offer the next learning levels as a potential upsell: a customer going through L100 classes is offered L200 classes the following month and L300 classes the month after.
+
+**Level of a class.** Read the **Level** of the class on Microsoft Learn. The Learn page shows it as "Level" under "At a glance" (for example "Advanced"), and the Learn catalog data stores it as the `levels` list on the record (the Learn catalog service class lookup by code, or the public Learn catalog). Accept either name and any capitalization. For a suffixed code, look up the base course as described in "Suffixed catalog codes". Map `beginner` / Beginner = L100, `intermediate` / Intermediate = L200 and `advanced` / Advanced = L300.
+- If the class record has no level, use the levels of the modules and learning paths in its study guide. If more than one level is listed, use the highest and label it "mixed".
+- If the class is not in the Learn catalog, or no level can be read, mark its level "not verified", do not infer it from the course number, title, duration or wording such as "Fundamentals", and give no upsell for that class.
+- The Learn level is used only to sequence the recommendation. It is not PD eligibility, ESI catalog eligibility, trainer qualification or an availability claim.
+
+**Rule.** For each product or topic family in the plan, take the highest level among its scheduled classes:
+- L100: recommend L200 classes in the month after the last scheduled delivery month, and L300 classes in the month after that.
+- L200: recommend L300 classes in the month after the last scheduled delivery month.
+- L300: there is no higher level, so no level upsell for that family.
+Derive the month names from the last scheduled delivery month of the plan. If no delivery date is evidenced yet, show the months relative to the last wave ("the month after the last wave") and mark them pending.
+
+**Choosing the recommended classes.** Pick up to 3 classes per level from the Learn catalog that share the scheduled class's product or topic family (and role or audience where known) at the target level, most relevant to the plan's outcome and learning path first. A recommended class still has to pass the ESI catalog checks (PD = Yes, Active or retiring after the proposed month, exact identifier, duration) before it can be proposed; until then label it "potential, pending catalog validation".
+
+**Status.** The recommendation is not a proposal. The recommended classes are not scheduled, take no schedule row, are not counted in a wave, the 10-session limit or any PDc total, and get no trainer. Trainer availability, language and qualification are checked only if the customer accepts, and any acceptance is subject to the customer's interest, budget and the later-wave calendars gate. Never create a hold or booking for them.
+
+**Where it appears.** Show it in the description of the internal slide of the last wave (one short sentence, for example "Next: L200 in Apr, L300 in May (to offer)") and in the speaker notes with the class codes, titles, Learn levels, months and caveats, and in the internal Markdown result. Keep it off the customer slide and the customer-view draft unless the user asks for it, and then use plain wording with no course codes or PDc.
+
 ## Day-based estimation
 
 Use these baseline rules only with applicable current policy evidence. Keep `estimated_credits` separate from `approved_system_credits`.
