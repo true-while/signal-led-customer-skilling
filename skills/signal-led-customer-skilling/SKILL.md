@@ -13,7 +13,7 @@ description: |
   commercial account plans, booking, registration, sending, policy approval
   or installing skills. Return advisory drafts only.
 metadata: {
-  version: "2.0.8", 
+  version: "2.0.9", 
   cowork-category: "productivity", 
   cowork-icon: "Rocket"
 }
