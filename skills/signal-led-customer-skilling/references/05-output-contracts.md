@@ -2,7 +2,7 @@
 
 ## Output contract
 
-Use the logical contract version `skilling-advisory/1.0`. The following field lists are required record shapes, not a claim that an API or database exists. Render as concise Markdown or an explicitly requested new draft file. Null plus a reason is preferable to invented precision.
+Use the logical contract version `skilling-advisory/1.0`. The following field lists are required record shapes, not a claim that an API or database exists. Render as concise Markdown as the supporting record; the delivered output is always the slide file built from the `slide-generator` templates (PowerPoint by default, HTML when explicitly requested, see Template G). Null plus a reason is preferable to invented precision.
 
 ```text
 AdvisoryResult {
@@ -156,7 +156,7 @@ If a rate is valid, calculate numerator divided by denominator; disclose the den
 
 ## Template G: Slide input block (handoff to `slide-generator`)
 
-Append this block to every result that proposes delivery sessions, as the last section before the action boundary. It is the only data `slide-generator` reads, so every value must be copied from the sections of the same result (never retyped from memory, never taken from an example), and the two must agree. Describe each item by meaning, using the field labels below. Do not use template placeholder names, slide numbers or layout wording here: `slide-generator` owns the template and maps these items to its own fields by meaning, so a template change never requires a change to this skill. The block is internal. Customer slide values are customer-safe; internal slide values are internal only. Write **TBD**, **Pending confirmation** or **Not verified** where the result has no evidence.
+Append this block to every result, as the last section before the action boundary, whether or not delivery sessions are proposed. It is the only data `slide-generator` reads, so every value must be copied from the sections of the same result (never retyped from memory, never taken from an example), and the two must agree. Describe each item by meaning, using the field labels below. Do not use template placeholder names, slide numbers or layout wording here: `slide-generator` owns the template and maps these items to its own fields by meaning, so a template change never requires a change to this skill. The block is internal. Customer slide values are customer-safe; internal slide values are internal only. Write **TBD**, **Pending confirmation** or **Not verified** where the result has no evidence.
 
 | Item | Take the value from |
 | --- | --- |

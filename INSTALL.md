@@ -11,12 +11,12 @@ conflicting information stays pending. It may ask for missing details.
 For example, catalog wording `2 - 3.5 hour sessions` means two delivery days of 3.5 hours each.
 Ambiguous or conflicting duration evidence requires confirmation.
 
-The internal advisory draft is Markdown by default, or another draft format when requested and
-available. Ask for a separate customer-safe draft when needed. When proposed delivery sessions are
-included, the skill also invokes the slide generator: the default is PowerPoint; explicitly request
-HTML instead if you need it. The deck always has two slides and shows at most 10 of the most important
+The result is always delivered as a draft slide file built from the slide-generator templates: PowerPoint by
+default, or HTML when you explicitly request it. The full Markdown plan, with a separate customer-safe draft when
+needed, is the supporting record. When no sessions can be proposed yet, the file still appears with
+**Pending confirmation** fields. The deck always has two slides and shows at most 10 of the most important
 proposed sessions; any other candidate classes are listed in the internal plan, not added as extra slides.
-Deck generation can be blocked by unavailable tools or missing access.
+Slide generation can be blocked by unavailable tools or missing access, in which case the response states why.
 
 Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not
 per class. The final prep duration and PDc must be confirmed with the MTTM; estimates are not approved
@@ -69,10 +69,16 @@ Create a separate customer-safe draft.
 ```
 
 Review the draft, its open gates and sources. Where the required outcome or audience is missing, the
-skill may return an intake gap list rather than a definitive recommendation. With proposed sessions,
-expect a draft PowerPoint deck or an explicit reason it could not be generated.
+skill may return an intake gap list rather than a definitive recommendation, and the slide file shows
+**Pending confirmation** fields. Expect a draft PowerPoint deck, or an explicit reason it could not be generated.
 
-### Request HTML slides
+### Choose PowerPoint or HTML
+
+PowerPoint is the default. To request it explicitly, add:
+
+```text
+Generate the skilling plan slides as a PowerPoint file.
+```
 
 To generate HTML **instead of PowerPoint**, include this in the request:
 

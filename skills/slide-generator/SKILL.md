@@ -4,8 +4,7 @@ description: |
   Generate the customer skilling training plan PowerPoint deck from template/template.pptx:
   slide 1 is a customer-facing draft plan with a training schedule, slide 2 is an INTERNAL ONLY
   plan with delivery logistics, PDc calculation, trainers and SWR deadline.
-  Called by signal-led-customer-skilling once proposed delivery sessions and slide inputs are
-  available. Also use when asked to "create the skilling plan slides", "build the training plan
+  Called by signal-led-customer-skilling on every skilling-plan run, with the slide input block. Also use when asked to "create the skilling plan slides", "build the training plan
   deck", "generate the customer skilling PowerPoint" or "make the SWR submission slide".
   Produces a two-page HTML file from template/template.html only when HTML output is explicitly requested.
   Do NOT use for catalog lookups, trainer capacity reports, MTT delivery reports or Word documents.
@@ -19,7 +18,7 @@ metadata: {
 
 ## Output format
 
-The default and only automatic output is the PowerPoint deck built from `template/template.pptx`. Use the HTML template (`template/template.html`) only when the user or the calling skill explicitly asks for HTML output (for example "create it as HTML" or "HTML version"). Never choose HTML on your own, never produce both unless both are requested, and if the request is silent about the format, produce the PowerPoint deck. The HTML steps are in the final section, "Optional HTML output". Content and data rules apply to both formats; the PowerPoint file handling and table formatting steps apply only to PowerPoint. The "page 1 / page 2" wording in the limits tables means slide 1 / slide 2 in the deck.
+The default output is the PowerPoint deck built from `template/template.pptx`. Use the HTML template (`template/template.html`) only when the user or the calling skill explicitly asks for HTML output (for example "create it as HTML" or "HTML version"). Never choose HTML on your own, never produce both unless both are requested, and if the request is silent about the format, produce the PowerPoint deck. A run always ends with one of these two files; it is never answered with Markdown only. If the input has no proposed sessions, still build the file from the template with the schedule tables reduced to a single **Pending confirmation** row, and mark every unsupported field **TBD** or **Pending confirmation**. The HTML steps are in the final section, "Optional HTML output". Content and data rules apply to both formats; the PowerPoint file handling and table formatting steps apply only to PowerPoint. The "page 1 / page 2" wording in the limits tables means slide 1 / slide 2 in the deck.
 
 ## Input source
 
