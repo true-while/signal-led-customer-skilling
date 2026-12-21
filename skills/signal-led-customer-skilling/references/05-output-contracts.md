@@ -92,7 +92,7 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 
 Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read, with the read time. Never list an unqualified or unchecked trainer as primary, second or backup.
 
-Propose at most 10 delivery sessions in total, selected by the reference 04 prioritization, so the customer and internal slides each fit on one slide. After the runbook, add the internal list "Candidate classes not proposed" (catalog ID, topic, reason, what would be needed to add it) when any class was left out; these carry no schedule row, PDc or promise.
+Split the plan into waves of at most 10 delivery sessions each, ordered by the reference 04 prioritization, so each wave fits one pair of slides (a customer slide and an internal slide); a plan with 25 sessions gives 3 waves and 6 slides. After the runbook, add the internal list "Classes not proposed" (catalog ID, topic, reason, what would be needed to add it) for ineligible or retired classes; these carry no schedule row, PDc or promise.
 
 Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses. For a catalog-evidenced multi-session pattern, record the original wording, number of delivery days, hours per session and total instructional hours as reference 04 describes; keep it one course offering.
 
@@ -160,32 +160,33 @@ Append this block to every result, as the last section before the action boundar
 
 | Item | Take the value from |
 | --- | --- |
+| Waves | The wave split from reference 04: for each wave, its number out of the total ("Wave 2 of 3"), its date range, its session count and its Est. PDc, plus the plan-level totals. One pair of slides is built per wave, in wave order, and every per-wave item below repeats once for each wave |
 | Program title | Customer-view draft title (Template D) |
 | Customer name | Scope line of the customer-view draft |
 | Period, platform and environment | Period, delivery platform and environment line of the customer-view draft |
-| Session count and date range | Counted from the customer schedule table |
+| Session count and date range | Counted per wave from that wave's customer schedule table |
 | Customer teaching time zone | Named customer teaching zone |
 | Customer confirmation deadline | "Please confirm by" date of the customer-view draft |
 | Delivery format notes | Three to five format notes from the customer-view draft |
 | Delivery language | Target language and any English fallback from the delivery scenario (reference 04, "Delivery language"), as a short customer-safe statement such as "Delivered in French; English if confirmed" |
-| Learning themes | The three themes of the recommended journey in the customer-view draft (Template D item 2), in teaching order, each with a customer-friendly name and a one-line description covering every session in the schedule. Use the primary learning path labels, never catalog codes |
+| Learning themes | The three themes of the recommended journey in the customer-view draft (Template D item 2), in teaching order, each with a customer-friendly name and a one-line description covering every session in that wave's schedule. Use the primary learning path labels, never catalog codes |
 | Class pattern | Classes per day, offerings per topic and seats per class from the schedule |
 | Customer confirmation list | The items the customer is asked to confirm, from the customer-view draft |
-| Customer schedule rows | One row per proposed session from the customer schedule, at most 10 (reference 04, "Proposal size cap and class prioritization"): date, day, local start time, customer-friendly session title, class length, seats per class (catalog evidenced or "TBD") |
+| Customer schedule rows | For each wave, one row per proposed session of that wave, at most 10 per wave (reference 04, "Waves and class prioritization"): date, day, local start time, customer-friendly session title, class length, seats per class (catalog evidenced or "TBD") |
 | Offering name and purpose | Customer abbreviation, offering and "SWR submission" purpose |
 | Requestor | CSM or requestor, SWR submitter and segment from the evidence register |
 | Tenant environment and delivery method | Sector gates table |
 | Session start times | Distinct session start times with time zone |
 | Internal SWR deadline | Internal SWR deadline with lead time and risk, from the lead-time gate |
-| PDc calculation | Monthly PDc ledger totals by month, built-from split, 1 plan-preparation day / 1 PDc per assigned trainer, MTT count, moderator status, and the exact MTTM confirmation sentence from Template C |
+| PDc calculation | For each wave, its Est. PDc (delivery days, travel, selected moderator) and the running plan total; monthly PDc ledger totals by month, built-from split, MTT count, moderator status. The plan preparation day / 1 PDc per assigned trainer is counted once, on wave 1 (or the wave of its evidenced prep date), with the exact MTTM confirmation sentence from Template C |
 | Feature availability and fallbacks | Sector or environment gates |
 | Format and curation | Delivery format, curation, lab availability and exclusions from the package design and catalog notes |
 | Staffing and policy readiness | Primary, second (if any) and backup trainers with the classes each covers, from the reference 04 selection, qualification status, registration limits, open gates and owners |
 | Environment gate name | The real environment gate wording used in the gates table |
-| Delivery rows | One row per proposed session from the runbook and rota, at most 10 and the same sessions as the customer schedule rows: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc. No plan preparation, optional or total rows |
+| Delivery rows | For each wave, one row per proposed session from the runbook and rota, at most 10 per wave and the same sessions as that wave's customer schedule rows: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc. No plan preparation, optional or total rows |
 | Speaker notes | Source IDs, read times, assumptions, PDc arithmetic and the open-gate list |
 
-Before handoff, recount sessions, seats and PDc against the ledger and confirm that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. Count shared prep only once in the delivery rows and once in their PDc summary, explaining its allocation in the speaker notes; do not copy the same prep credit to every related session. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.
+Before handoff, recount sessions, seats and PDc against the ledger, per wave and in total, and confirm that the wave PDc values plus the single plan preparation add up to the plan total and that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. Count shared prep only once in the delivery rows and once in their PDc summary, explaining its allocation in the speaker notes; do not copy the same prep credit to every related session. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.
 
 ## Citation and final-review rules
 

@@ -14,8 +14,9 @@ Ambiguous or conflicting duration evidence requires confirmation.
 The result is always delivered as a draft slide file built from the slide-generator templates: PowerPoint by
 default, or HTML when you explicitly request it. The full Markdown plan, with a separate customer-safe draft when
 needed, is the supporting record. When no sessions can be proposed yet, the file still appears with
-**Pending confirmation** fields. The deck always has two slides and shows at most 10 of the most important
-proposed sessions; any other candidate classes are listed in the internal plan, not added as extra slides.
+**Pending confirmation** fields. Each wave holds at most 10 sessions and gets its own pair of slides (customer and
+internal); a plan with more than 10 sessions is split into waves, so 25 sessions give 3 waves and 6 slides. The most
+important classes go in wave 1, and plan preparation is counted once for the whole plan.
 Slide generation can be blocked by unavailable tools or missing access, in which case the response states why.
 
 Planning estimates include one preparation day / 1 PDc per assigned trainer for the whole plan, not

@@ -158,24 +158,28 @@ Trainer names, home time zones and free/busy classifications stay on the interna
 
 Unaccounted days are not qualified slots, PDc, free hours or learner reach. Preserve authorized filters. An availability-only filter yielding zero deployment does not prove zero deployment overall. Do not double-count a team within its region or sum overlapping snapshots. No rows, including missing April rows in the historical example, means unconfirmed coverage, not zero capacity or proof that the dataset ended. Offer alternate windows, eligible open enrollment, an authorized partner or approved asynchronous resources only with their own eligibility and scope checks.
 
-## Proposal size cap and class prioritization
+## Waves and class prioritization
 
-The deck has exactly two schedule tables, one on the customer slide and one on the internal slide, and each holds a header plus 10 rows. A skilling plan therefore proposes **at most 10 delivery sessions**, so every proposed session fits on its slide with no continuation slide. Fewer than 10 is fine; never pad to reach 10.
+Each schedule table holds a header plus 10 rows, so one **wave** carries **at most 10 delivery sessions** and is shown on one pair of slides: a customer slide and an internal slide. When a plan has more than 10 sessions, split it into waves; each additional wave adds another pair of slides. A deck therefore has 2 slides per wave and never a continuation of a wave. Fewer than 10 per wave is fine; never pad to reach 10.
 
-**What counts toward the cap.** Each schedule row counts once. A multi-day offering uses one row per delivery day (the `2 - 3.5 hour sessions` example uses two rows). Sessions on the same date that share one row ("Topic A + Topic B") count once. Plan preparation, travel, optional, placeholder and total lines are not delivery sessions and never take a row; they appear in the PDc ledger, the internal slide cards and the notes.
+**What counts toward a wave.** Each schedule row counts once. A multi-day offering uses one row per delivery day (the `2 - 3.5 hour sessions` example uses two rows) and all of its days stay in the same wave. Sessions on the same date that share one row ("Topic A + Topic B") count once. Plan preparation, travel, optional, placeholder and total lines are not delivery sessions and never take a row; they appear in the PDc ledger, the internal slide cards and the notes.
 
-**Choosing the sessions when the evidence supports more than 10.** Rank the candidate classes and keep the 10 most important, in this order:
+**Ordering the classes.** Rank every candidate class in this order; the ranking decides which classes are scheduled first, so wave 1 holds the most important:
 
-1. **Evidence-eligible first.** Classes with PD = Yes, availability on the proposed date and a free, qualified trainer rank above classes that are pending or unassigned. Use a pending class only if fewer than 10 eligible classes exist, and keep its gate. Never propose an ineligible or retired class.
+1. **Evidence-eligible first.** Classes with PD = Yes, availability on the proposed date and a free or tentative, qualified trainer rank above classes that are pending or unassigned. Pending classes go in the later waves and keep their gates. Never propose an ineligible or retired class.
 2. **Customer-stated and outcome-critical.** Classes the customer explicitly requested, then those that serve the agreed outcome and the primary route and learning-path task in the cohort decision.
-3. **Foundations before advanced.** Keep a prerequisite or foundational class ahead of the advanced class that depends on it. Do not keep an advanced class without its prerequisite, unless the prerequisite is evidenced as already met.
-4. **Theme coverage.** The customer slide shows three learning themes, so keep at least one session in each theme where eligible classes exist. Prefer breadth over several variants of one course.
+3. **Foundations before advanced.** Keep a prerequisite or foundational class in an earlier or the same wave as the advanced class that depends on it, unless the prerequisite is evidenced as already met.
+4. **Theme coverage.** The customer slide shows three learning themes, so where eligible classes exist give wave 1 at least one session in each theme, and prefer breadth over several variants of one course.
 5. **Reach and delivery practicality.** Prefer classes that serve the priority cohorts and larger audiences, then those that keep the number of trainers low and the delivery language consistent.
 6. **Earlier date** breaks any remaining tie. Never rank on individual performance, and never select at random.
 
-If the user names specific classes, include them first. If they alone exceed 10, keep the 10 most important by the order above and tell the user which were deferred.
+If the user names specific classes, schedule them first.
 
-**Classes not selected.** Keep them out of the schedule, runbook rows, PDc ledger and deck. List them once in the internal result as "Candidate classes not proposed (internal only)" with catalog ID, topic, the reason (capacity of one slide, or ineligible or pending) and what would be needed to add them in a later plan or wave. They carry no PDc and are not promised. The customer view shows only the selected sessions.
+**Splitting into waves.** Fill the waves in ranked order so that each wave covers a coherent, chronological block of dates: wave 1 has the earliest dates and no later wave starts before an earlier wave ends, except where a dependency requires otherwise. Prefer to break at a natural boundary (a learning theme, a week or a month) rather than mid-theme, and reuse the plan's own wave identifiers when each already fits within 10 sessions. Keep a multi-day offering's days and a combined same-day row together. Number the waves in date order as "Wave 1 of N", with N final once the split is done. A later wave is a proposal subject to the later-wave calendars gate, and the customer confirms it separately; a wave is not a booking.
+
+**Plan-level items are counted once.** Trainer selection, plan preparation and the PDc total are plan-level. Each trainer's plan prep day / 1 PDc is counted once for the whole plan and shown on the wave 1 internal slide (or the wave of its evidenced prep date), never repeated per wave. Each wave's internal slide shows that wave's Est. PDc (delivery days, travel and any selected moderator) and the running plan total, so the wave PDc values plus plan prep add up to the plan total. Keep budget months separate across waves.
+
+**Not proposed.** Ineligible or retired classes are not scheduled. List them once in the internal result as "Classes not proposed (internal only)" with catalog ID, topic, the reason and what would be needed to add them. They carry no schedule row or PDc and are not promised. The customer view shows only the scheduled waves.
 
 ## Day-based estimation
 
