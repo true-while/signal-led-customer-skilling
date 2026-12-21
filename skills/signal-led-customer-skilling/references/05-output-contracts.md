@@ -88,7 +88,7 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 
 | Trainer | Team | Local window and late flag | Free/busy per proposed day | Classification | Proposed role | Qualification status (per item) | Language status | Classes covered |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| {name} | {manager} | {local start and end; late or not late} | {day: free, tentative or busy} | {clear all days, tentative holds only, partly free or not free} | {primary, second, backup or reserve} | {qualified_preferred, qualified_ready, qualified_validate_with_trainer, not_listed, read_denied or not_checked} | {qualified, not_qualified, not_checked or not_applicable} | {classes} |
+| {name} | {manager} | {local start and end; late or not late} | {per day: free, tentative (usable) or busy (unavailable)} | {clear all days, tentative holds only, partly free or not free} | {primary, second, backup or reserve} | {qualified_preferred, qualified_ready, qualified_validate_with_trainer, not_listed, read_denied or not_checked} | {qualified, not_qualified, not_checked or not_applicable} | {classes} |
 
 Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read, with the read time. Never list an unqualified or unchecked trainer as primary, second or backup.
 
